@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'self' blob:; base-uri 'self'">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>UniVault — نظام الأرشفة الإلكترونية والإدارة الجامعية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js';s.onload=function(){try{renderApp()}catch(e){}};document.head.appendChild(s)"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Noto Sans Arabic', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans Arabic', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      font-weight: 600;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.15;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      color: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      margin: 0;
+      font-size: var(--body-size);
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .top-field { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .top-field label {
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+    }
+    .top-select {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-width: 170px;
+      cursor: pointer;
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-xl);
+      align-items: start;
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Sidebar Navigation */
+    .side-nav {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      color: var(--on-surface);
+      border: 1px solid transparent;
+      border-inline-start: 3px solid transparent;
+      border-radius: var(--rounded);
+      text-align: start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .nav-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-inline-start-color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .nav-btn-label { display: flex; align-items: center; gap: var(--space-sm); }
+    .nav-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-divider {
+      height: 1px;
+      background: var(--outline-variant);
+      margin: var(--space-sm) 0;
+    }
+    .role-summary-box {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Workspace */
+    .main-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+    }
+    .section-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Cards & Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .figure-delta.is-positive { color: var(--positive); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Sub-tabs inside modules */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .subtab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .subtab-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+    .subtab-btn.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+    }
+    .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: var(--label-size); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+    .textarea { min-height: 110px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--hairline);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+    }
+    th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    tr:hover td { background: var(--surface-container); }
+    .num-cell { font-variant-numeric: tabular-nums; font-family: var(--font-label); }
+
+    /* Tags & Status */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-ok { border-color: var(--positive); color: var(--positive); }
+    .tag-err { border-color: var(--error); color: var(--error); }
+    .tag-navy { border-color: var(--primary); color: var(--primary); background: var(--primary-container); }
+
+    /* Empty State & Banner */
+    .empty-state {
+      padding: var(--space-xl) var(--space-lg);
+      text-align: start;
+      background: var(--surface-container);
+      border-inline-start: 3px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .empty-state h3 { margin: 0; font-size: var(--subhead-size); font-weight: 600; }
+    .empty-state p { margin: 0; color: var(--on-surface-variant); max-width: 60ch; }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-inline-start: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--body-size);
+    }
+    .status-banner.is-ok { border-inline-start-color: var(--positive); }
+    .status-banner.is-err { border-inline-start-color: var(--error); color: var(--error); }
+
+    /* Progress Bar */
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.is-warn { background: var(--warning); }
+    .meter-fill.is-err { background: var(--error); }
+
+    /* Preview & Drawer Panels */
+    .preview-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      max-height: 420px;
+      overflow: auto;
+    }
+    .folder-tree-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline);
+      cursor: pointer;
+    }
+    .folder-tree-item:hover { background: var(--surface-container); }
+    .folder-tree-item.is-selected {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+
+    /* Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--outline-variant);
+      border: var(--hairline);
+    }
+    .cal-cell {
+      background: var(--surface-container-low);
+      min-height: 64px;
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: var(--label-size);
+    }
+    .cal-head {
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      font-weight: 600;
+      text-align: center;
+      font-size: var(--label-size);
+    }
+    .cal-dot {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 1px 4px;
+      font-size: 0.6875rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1360px;
+      margin: var(--space-xl) auto 0;
+      padding: var(--space-md) var(--space-xl) var(--space-xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; padding: var(--space-md); }
+      .two-col-grid { grid-template-columns: 1fr; }
+      .title-band { padding: var(--space-md); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .figure-card { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>
+body.uv-locked header,body.uv-locked main,body.uv-locked footer{visibility:hidden!important}
+[hidden]{display:none!important}
+#uv-auth-screen{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#071a30,#112d4d 60%,#183c58);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));font-family:inherit;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#uv-auth-card{width:min(440px,100%);margin:auto;background:#fff;color:#172334;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0006}
+#uv-auth-card h2{margin:0 0 6px;font-size:1.5rem}#uv-auth-card p{color:#637184;line-height:1.6;margin:0 0 4px}
+#uv-auth-card label{display:block;margin:12px 0 6px;font-weight:600}
+#uv-auth-card input{width:100%;padding:12px;border:1px solid #d4dce5;border-radius:10px;font:inherit;font-size:16px;box-sizing:border-box;background:#fff;color:#172334}
+#uv-auth-card button{width:100%;min-height:44px;padding:12px;margin-top:10px;border:0;border-radius:10px;background:#173c5b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#uv-auth-card button:disabled{opacity:.6;cursor:wait}
+#uv-auth-card button.secondary{background:#eaf0f5;color:#173c5b}
+.uv-tabs{display:flex;gap:6px;margin:14px 0 2px;background:#eaf0f5;border-radius:12px;padding:4px}
+#uv-auth-card .uv-tabs button{margin:0;flex:1;min-height:40px;background:transparent;color:#173c5b;font-weight:600}
+#uv-auth-card .uv-tabs button.is-on{background:#173c5b;color:#fff}
+#uv-auth-msg{margin-top:12px;min-height:22px;color:#a13b36;font-size:.92rem;white-space:pre-line;line-height:1.6}
+#uv-auth-msg.ok{color:#17613c}#uv-auth-msg.info{color:#355a7a}
+#uv-config-panel{text-align:right;margin-top:6px;padding-top:6px;border-top:1px dashed #d4dce5}
+#uv-config-result{margin-top:10px;font-size:.88rem;white-space:pre-line;line-height:1.7;color:#172334}
+#uv-cloud-status{font-size:12px;padding:5px 9px;border-radius:20px;background:#e6f4ed;color:#17613c;margin-inline:8px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
+@media (max-width:640px){.top-field{flex-wrap:wrap}}
+</style>
+<script>
+/* ===== UniVault embedded configuration =====
+   url        : رابط مشروع Supabase (عام، لا بأس بوجوده هنا)
+   anonKey    : المفتاح العام anon/publishable فقط. لا تضع service_role أبداً.
+   storageBucket : اسم مساحة الملفات (أحرف إنجليزية فقط). يمكن أيضاً إدخالها من شاشة "إعداد الاتصال".
+   redirectUrl: (اختياري، لنسخة APK) رابط العودة بعد تأكيد البريد/استعادة كلمة المرور. */
+window.UNIVAULT_EMBEDDED_CONFIG = {
+  url: "https://vwpjhxksalirrybsbuht.supabase.co",
+  anonKey: "sb_publishable_MRwCj-Dm8nqbciZFHDWh2g_oNvhBnEq",
+  storageBucket: "univault-files",
+  redirectUrl: ""
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body class="uv-locked">
+<div id="uv-auth-screen" role="dialog" aria-modal="true" aria-labelledby="uv-auth-title"><div id="uv-auth-card">
+<h2 id="uv-auth-title">UniVault</h2><p id="uv-auth-intro">سجّل الدخول إلى نظام الأرشفة الجامعية</p>
+<div class="uv-tabs" role="tablist"><button type="button" role="tab" id="uv-tab-login" class="is-on" onclick="uvSetAuthMode('login')">تسجيل الدخول</button><button type="button" role="tab" id="uv-tab-signup" onclick="uvSetAuthMode('signup')">حساب جديد</button></div>
+<form id="uv-auth-form" novalidate onsubmit="event.preventDefault();uvSubmitAuth();">
+<div id="uv-row-name" hidden><label for="uv-fullname">الاسم الكامل</label><input id="uv-fullname" type="text" autocomplete="name" placeholder="الاسم واللقب العلمي" /></div>
+<div id="uv-row-email"><label for="uv-email">البريد الإلكتروني</label><input id="uv-email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@university.edu" /></div>
+<div id="uv-row-pass"><label for="uv-password" id="uv-lbl-pass">كلمة المرور</label><input id="uv-password" type="password" autocomplete="current-password" placeholder="••••••••" /></div>
+<div id="uv-row-pass2" hidden><label for="uv-password2">تأكيد كلمة المرور</label><input id="uv-password2" type="password" autocomplete="new-password" placeholder="••••••••" /></div>
+<button id="uv-login-btn" type="submit">تسجيل الدخول</button>
+</form>
+<button class="secondary" type="button" id="uv-reset-btn" onclick="uvResetPassword()">نسيت كلمة المرور؟</button>
+<button class="secondary" type="button" onclick="uvToggleConfig()">إعداد الاتصال السحابي</button>
+<button type="button" onclick="uvStartDemo()" style="background:#14734b">دخول للعرض التجريبي بدون حساب</button>
+<div id="uv-config-panel" style="display:none">
+<label for="uv-config-url">رابط مشروع Supabase</label><input id="uv-config-url" type="url" dir="ltr" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="uv-config-key">المفتاح العام (anon / publishable)</label><input id="uv-config-key" type="text" dir="ltr" placeholder="sb_publishable_... أو eyJ..." autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="uv-config-bucket">اسم مساحة الملفات (Storage bucket) — أحرف إنجليزية فقط</label><input id="uv-config-bucket" type="text" dir="ltr" placeholder="univault-files" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button type="button" id="uv-config-save-btn" onclick="uvSaveConfig()">حفظ الإعدادات واختبار الاتصال</button>
+<button type="button" class="secondary" onclick="uvRunConnectionTest()">اختبار الاتصال فقط</button>
+<p style="font-size:12px">لا تضع مفتاح service_role هنا أبداً. الإعدادات تُحفظ على هذا الجهاز فقط.</p>
+<div id="uv-config-result" role="status" aria-live="polite"></div></div>
+<div id="uv-auth-msg" role="alert" aria-live="polite">جارٍ التحميل…</div></div></div>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-group">
+        <span class="brand-kicker" id="ui-kicker">UNIVAULT · نظام الأرشفة والإدارة الجامعية</span>
+        <h1 id="ui-title">UniVault — خزانة الوثائق والإدارة الأكاديمية</h1>
+        <p class="lede" id="ui-lede">بيئة عمل فارغة ومهيأة بالكامل لإدارة الأرشيف الإلكتروني، المراسلات الرسمية، وأدوات التدريسيين.</p>
+      </div>
+      <div class="top-controls">
+        <div class="top-field">
+          <span id="uv-cloud-status">غير متصل</span><button type="button" class="btn btn-sm btn-secondary" onclick="uvLogout()" id="uv-logout-btn" style="display:none">تسجيل خروج</button><label for="role-switcher" id="lbl-role-switch">الدور النشط (RBAC)</label>
+          <select id="role-switcher" class="top-select" onchange="switchRole(this.value)">
+            <option value="admin">مدير النظام (System Admin)</option>
+            <option value="head">رئيس القسم (Dept. Head)</option>
+            <option value="professor">التدريسي (Faculty Professor)</option>
+            <option value="staff">الموظف الإداري (Admin Staff)</option>
+          </select>
+        </div>
+        <div class="top-field">
+          <label for="lang-switcher" id="lbl-lang-switch">اللغة / Language</label>
+          <select id="lang-switcher" class="top-select" onchange="switchLanguage(this.value)">
+            <option value="ar">العربية (RTL)</option>
+            <option value="en">English (LTR)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside aria-label="Navigation">
+      <nav class="side-nav" id="side-nav"></nav>
+    </aside>
+
+    <section class="main-workspace" aria-live="polite">
+      <div id="global-status" class="status-banner" style="display:none;"></div>
+      <div id="workspace-content"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footer-sources">المصادر المرجعية: أبحاث أنظمة الأرشفة الإلكترونية في جامعة البصرة، مركز المعرفة الرقمية، ومركز تقنية المعلومات.</span>
+    <span id="footer-storage-note">الحفظ محلياً على هذا الجهاز فقط · أنشئ نسخة احتياطية بانتظام.</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // In-memory session blob cache for binary files uploaded during active session (never persisted to setAppState)
+    const sessionBlobs = {};
+
+    const I18N = {
+      ar: {
+        kicker: `UNIVAULT · نظام الأرشفة الإلكترونية والإدارة الجامعية`,
+        title: `UniVault — خزانة الوثائق والإدارة الأكاديمية`,
+        lede: `بيئة عمل نظيفة وخالية من البيانات الوهمية — ابدأ بإضافة مجلداتك ومستنداتك وكادرك التدريسي مباشرة.`,
+        roleLabel: `الدور النشط (RBAC)`,
+        langLabel: `اللغة / Language`,
+        footerSources: `المرجعية العلمية: دراسات أنظمة الأرشفة الإلكترونية الجامعية (جامعة البصرة، مركز المعرفة الرقمية، مركز تقنية المعلومات).`,
+        footerNote: `البيانات والملفات محفوظة في Supabase مع نسخة محلية مؤقتة على هذا الجهاز`,
+        nav: {
+          dashboard: `لوحة التحكم`,
+          archive: `الأرشفة الإلكترونية`,
+          admin: `الإدارة الجامعية`,
+          toolkit: `أدوات التدريسي`,
+          ai: `الذكاء الاصطناعي (AI)`,
+          rbac: `إدارة الصلاحيات`,
+          security: `الأمان وسجل النشاطات`,
+          subscriptions: `خطط الاشتراك (SaaS)`
+        },
+        roles: {
+          admin: `مدير النظام`,
+          head: `رئيس القسم`,
+          professor: `التدريسي`,
+          staff: `الموظف الإداري`
+        },
+        roleDesc: {
+          admin: `صلاحية شاملة: الأرشيف، الإدارة، الصلاحيات، الأمان، والاشتراكات.`,
+          head: `اعتماد المراسلات، إدارة القسم والمواد، الأرشفة، والذكاء الاصطناعي.`,
+          professor: `أدوات التدريسي، أرشفة المحاضرات، الذكاء الاصطناعي، والاطلاع المحدود.`,
+          staff: `الأرشفة الإلكترونية وتسجيل الكتب الصادرة والواردة والاجتماعات.`
+        },
+        deniedTitle: `وصول مقيد حسب الصلاحية`,
+        deniedBody: `دورك الحالي لا يملك صلاحية الوصول إلى هذا القسم. يمكنك تبديل الدور من الشريط العلوي إذا كنت مدير النظام.`
+      },
+      en: {
+        kicker: `UNIVAULT · UNIVERSITY ELECTRONIC ARCHIVING & ADMIN`,
+        title: `UniVault — Academic Archiving & Governance Suite`,
+        lede: `Clean-state workspace with zero dummy records — start creating folders, uploading files, and registering staff directly.`,
+        roleLabel: `Active Role (RBAC)`,
+        langLabel: `Language / اللغة`,
+        footerSources: `Reference basis: University EDMS studies (University of Basra, Digital Knowledge Center, IT Correspondence Systems).`,
+        footerNote: `Supabase cloud storage with a local device cache`,
+        nav: {
+          dashboard: `Dashboard`,
+          archive: `Electronic Archiving`,
+          admin: `University Admin`,
+          toolkit: `Teacher Toolkit`,
+          ai: `UniVault AI`,
+          rbac: `Access Control (RBAC)`,
+          security: `Security & Audit Log`,
+          subscriptions: `Plan Simulation`
+        },
+        roles: {
+          admin: `System Admin`,
+          head: `Department Head`,
+          professor: `Faculty Professor`,
+          staff: `Admin Staff`
+        },
+        roleDesc: {
+          admin: `Full access: Archive, University Admin, RBAC, Security, and SaaS Plans.`,
+          head: `Department oversight, courses, correspondence, archive, and AI tools.`,
+          professor: `Teacher toolkit, lecture archiving, AI assistant, and read access.`,
+          staff: `Electronic archiving, incoming/outgoing correspondence, and meetings.`
+        },
+        deniedTitle: `Access Restricted by RBAC`,
+        deniedBody: `Your active role does not have permission for this module. Switch roles from the header bar if authorized.`
+      }
+    };
+
+    const PLANS = {
+      free: {
+        id: `free`,
+        arName: `الخطة المجانية (Starter)`,
+        enName: `Free Starter`,
+        priceAr: `0$ / شهرياً`,
+        priceEn: `$0 / month`,
+        storageMB: 1024,
+        maxUsers: 5,
+        featuresAr: [`1 جيجابايت مساحة محلية محسوبة`, `حتى 5 حسابات`, `الأرشفة الأساسية والبحث`],
+        featuresEn: [`1 GB local quota`, `Up to 5 Users`, `Core Archiving & Search`]
+      },
+      monthly: {
+        id: `monthly`,
+        arName: `خطة القسم الشهرية`,
+        enName: `Department Monthly`,
+        priceAr: `49$ / شهرياً`,
+        priceEn: `$49 / month`,
+        storageMB: 25600,
+        maxUsers: 30,
+        featuresAr: [`25 جيجابايت مساحة محلية محسوبة`, `حتى 30 مستخدم`, `سجل النسخ الاحتياطي وUniVault AI`] ,
+        featuresEn: [`25 GB local quota`, `Up to 30 Users`, `Backup Log & UniVault AI`]
+      },
+      annual: {
+        id: `annual`,
+        arName: `الخطة السنوية للجامعات`,
+        enName: `University Annual`,
+        priceAr: `490$ / سنوياً`,
+        priceEn: `$490 / year`,
+        storageMB: 102400,
+        maxUsers: 100,
+        featuresAr: [`100 جيجابايت مساحة محلية محسوبة`, `حتى 100 مستخدم`, `تتبع الكتب الرسمية وإصدارات الملفات`],
+        featuresEn: [`100 GB local quota`, `Up to 100 Users`, `Correspondence & File Versioning`]
+      },
+      faculty: {
+        id: `faculty`,
+        arName: `خطة الكليات المؤسسية`,
+        enName: `Faculty Enterprise`,
+        priceAr: `1,490$ / سنوياً`,
+        priceEn: `$1,490 / year`,
+        storageMB: 1048576,
+        maxUsers: 9999,
+        featuresAr: [`1 تيرابايت مساحة محلية محسوبة`, `مستخدمون غير محدودين`, `تحكم كامل بالصلاحيات وتصدير التقارير`],
+        featuresEn: [`1 TB local quota`, `Unlimited Users`, `Full RBAC & Compliance Reports`]
+      }
+    };
+
+    const DEFAULT_RBAC = {
+      admin: [`dashboard`, `archive`, `admin`, `toolkit`, `ai`, `rbac`, `security`, `subscriptions`],
+      head: [`dashboard`, `archive`, `admin`, `toolkit`, `ai`, `security`],
+      professor: [`dashboard`, `archive`, `toolkit`, `ai`],
+      staff: [`dashboard`, `archive`, `admin`]
+    };
+
+    function createEmptyState() {
+      return {
+        lang: `ar`,
+        activeTab: `dashboard`,
+        activeRole: `admin`,
+        subTab: {
+          archive: `files`,
+          admin: `staff`,
+          toolkit: `grades`
+        },
+        selectedFolderId: `all`,
+        previewDocId: null,
+        editingDocId: null,
+        selectedPlan: `free`,
+        folders: [],
+        documents: [],
+        trash: [],
+        staff: [],
+        courses: [],
+        correspondence: [],
+        meetings: [],
+        grades: [],
+        attendance: [],
+        quizzes: [],
+        notes: [],
+        calendarEvents: [],
+        auditLogs: [],
+        rbacMatrix: JSON.parse(JSON.stringify(DEFAULT_RBAC)),
+        aiState: {
+          sourceText: ``,
+          query: ``,
+          lastSummary: ``,
+          lastEntities: null,
+          lastSearchResults: null,
+          lastQuiz: []
+        },
+        pdfItems: []
+      };
+    }
+
+    /* ================= CLOUD / AUTH LAYER (Supabase) ================= */
+    const UV_DEFAULT_BUCKET = `univault-files`;
+    const UV_MAX_FILE_BYTES = 50 * 1024 * 1024; // Supabase free-plan per-file ceiling
+    const UV_ID_RE = /^[A-Za-z][A-Za-z0-9_.:-]{0,120}$/;
+    const UV_BUCKET_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,62}$/;
+    const UV_ALLOWED_EXT = /\.(pdf|docx?|xlsx?|csv|txt|md|png|jpe?g|webp)$/i;
+    const UV_SUPABASE_LIBS = [
+      `https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js`,
+      `https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js`,
+      `./vendor/supabase.js`
+    ];
+    let uvSupabase = null, uvSupabaseSig = ``, uvSession = null, uvProfile = null, uvCloudReady = false, uvRealtimeChannel = null;
+    let uvAuthMode = `login`, uvRecoveryPending = false, uvLoggingOut = false;
+    let uvDemoMode = false;
+    const UV_DEMO_KEY = `univault_demo_state_v1`;
+    let uvDirty = false, uvChangeSeq = 0, uvRev = 0, uvRefreshing = false, uvBaseStatus = ``;
+
+    /* ---------- configuration ---------- */
+    function uvRawConfig(){
+      const pick = (o) => { const r = {}; if (o && typeof o === `object`) for (const k of [`url`,`anonKey`,`storageBucket`,`bucket`,`redirectUrl`]) if (o[k]) r[k] = String(o[k]).trim(); return r; };
+      let saved = {};
+      try { saved = pick(JSON.parse(localStorage.getItem(`univault_supabase_config`) || `null`)); } catch (_) {}
+      const cfg = Object.assign({}, pick(window.UNIVAULT_EMBEDDED_CONFIG), pick(window.UNIVAULT_CONFIG), saved);
+      if (cfg.url) cfg.url = cfg.url.replace(/\/+$/, ``);
+      return cfg;
+    }
+    function uvGetConfig(){ const c = uvRawConfig(); return (c.url && c.anonKey) ? c : null; }
+    function uvBucketName(){ const c = uvRawConfig(); const b = String(c.storageBucket || c.bucket || UV_DEFAULT_BUCKET).trim(); return UV_BUCKET_RE.test(b) ? b : UV_DEFAULT_BUCKET; }
+    function uvConfigValid(){ const c = uvGetConfig(); return !!(c && /^https:\/\//i.test(c.url) && !/YOUR-/i.test(c.url + c.anonKey)); }
+    function uvJwtRole(key){ try { const p = key.split(`.`)[1]; if (!p) return null; const j = JSON.parse(atob(p.replace(/-/g,`+`).replace(/_/g,`/`))); return j.role || null; } catch (_) { return null; } }
+    function uvIsSecretKey(key){ return /^sb_secret_/i.test(key) || uvJwtRole(key) === `service_role`; }
+    function uvRedirectUrl(){
+      const c = uvRawConfig();
+      if (c.redirectUrl) return c.redirectUrl;
+      return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : undefined;
+    }
+    function uvToggleConfig(){
+      const p = document.getElementById(`uv-config-panel`); if (!p) return;
+      const opening = p.style.display === `none`;
+      p.style.display = opening ? `block` : `none`;
+      if (opening) {
+        const c = uvRawConfig();
+        document.getElementById(`uv-config-url`).value = c.url || ``;
+        document.getElementById(`uv-config-key`).value = c.anonKey || ``;
+        document.getElementById(`uv-config-bucket`).value = uvBucketName();
+      }
+    }
+    async function uvSaveConfig(){
+      const btn = document.getElementById(`uv-config-save-btn`);
+      const url = document.getElementById(`uv-config-url`).value.trim().replace(/\/+$/, ``);
+      const anonKey = document.getElementById(`uv-config-key`).value.replace(/\s+/g, ``);
+      const storageBucket = document.getElementById(`uv-config-bucket`).value.trim() || UV_DEFAULT_BUCKET;
+      const res = document.getElementById(`uv-config-result`); if (res) res.textContent = ``;
+      if (!/^https:\/\/[A-Za-z0-9.-]+$/.test(url)) { uvShowAuth(`رابط المشروع غير صحيح. يجب أن يكون مثل https://xxxx.supabase.co`); return; }
+      if (!anonKey) { uvShowAuth(`أدخل المفتاح العام anon / publishable`); return; }
+      if (uvIsSecretKey(anonKey)) { uvShowAuth(`هذا المفتاح سرّي (service_role / secret) ولا يجوز وضعه داخل التطبيق. استخدم المفتاح العام anon أو publishable فقط.`); return; }
+      if (!UV_BUCKET_RE.test(storageBucket)) { uvShowAuth(`اسم مساحة الملفات يجب أن يكون بأحرف إنجليزية وأرقام و - _ . فقط (مثال: univault-files). Supabase لا يقبل الأسماء العربية.`); return; }
+      if (btn) { btn.disabled = true; btn.textContent = `جارٍ الحفظ والاختبار…`; }
+      try {
+        try { localStorage.setItem(`univault_supabase_config`, JSON.stringify({ url, anonKey, storageBucket })); }
+        catch (e) { uvShowAuth(`تعذر حفظ الإعدادات على هذا الجهاز: ` + e.message); return; }
+        uvSupabase = null; uvSupabaseSig = ``; uvCloudReady = false;
+        const test = await uvTestConnection();
+        if (res) res.textContent = test.lines.join(`\n`);
+        if (!test.ok) { uvShowAuth(`تم حفظ الإعدادات لكن الاتصال لم ينجح — راجع النتيجة أدناه.`); uvSetCloudStatus(`الاتصال غير ناجح`); return; }
+        await uvBoot(`تم حفظ الإعدادات والتحقق من الاتصال. سجّل الدخول أو أنشئ حساباً.`, `ok`);
+      } catch (e) { uvShowAuth(`تعذر إكمال الإعداد: ` + (e.message || e)); }
+      finally { if (btn) { btn.disabled = false; btn.textContent = `حفظ الإعدادات واختبار الاتصال`; } }
+    }
+    async function uvRunConnectionTest(){
+      const res = document.getElementById(`uv-config-result`);
+      if (!uvGetConfig()) { if (res) res.textContent = `احفظ رابط المشروع والمفتاح أولاً.`; return; }
+      if (res) res.textContent = `جارٍ الاختبار…`;
+      try { await uvEnsureClient(); } catch (_) {}
+      const test = await uvTestConnection();
+      if (res) res.textContent = test.lines.join(`\n`);
+    }
+    function uvStorageErrHint(error){
+      const m = String((error && error.message) || error || ``);
+      if (/bucket not found/i.test(m)) return `مساحة الملفات "${uvBucketName()}" غير موجودة. أنشئها (Private) بنفس الاسم أو شغّل ملف SQL المرفق.`;
+      if (/invalid bucket|invalid key|invalid.*name/i.test(m)) return `اسم مساحة الملفات أو مسار الملف غير مقبول من Supabase (${m}). استخدم اسماً إنجليزياً مثل univault-files.`;
+      if (/row-level security|violates|not authorized|permission|unauthori[sz]ed|jwt/i.test(m)) return `سياسات الأمان (RLS) لمساحة الملفات غير مضبوطة لهذا الحساب. شغّل ملف SQL المرفق. (${m})`;
+      if (/failed to fetch|network|load failed/i.test(m)) return `تعذر الوصول إلى الخادم. تحقق من الإنترنت.`;
+      return m;
+    }
+    function uvErr(e){
+      const m = String((e && e.message) || e || ``);
+      if (/invalid login credentials/i.test(m)) return `البريد الإلكتروني أو كلمة المرور غير صحيحة.`;
+      if (/email not confirmed/i.test(m)) return `لم يتم تأكيد البريد بعد. افتح رسالة التأكيد المرسلة إلى بريدك ثم سجّل الدخول.`;
+      if (/already registered|already been registered/i.test(m)) return `هذا البريد مسجّل مسبقاً. استخدم تسجيل الدخول.`;
+      if (/signups? (not allowed|are disabled)|signup.*disabled/i.test(m)) return `إنشاء الحسابات الجديدة معطّل في إعدادات Supabase.`;
+      if (/password should be at least|weak password|password.*characters/i.test(m)) return `كلمة المرور ضعيفة: استخدم 8 أحرف على الأقل.`;
+      if (/rate limit|too many requests|over_email_send_rate_limit/i.test(m)) return `محاولات كثيرة. انتظر دقائق ثم أعد المحاولة.`;
+      if (/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return `تعذر الاتصال بالخادم. تحقق من الإنترنت وإعدادات الاتصال.`;
+      if (/invalid api key|apikey/i.test(m)) return `المفتاح العام غير صحيح. راجع إعداد الاتصال السحابي.`;
+      return m;
+    }
+    async function uvTestConnection(){
+      const cfg = uvGetConfig(); const lines = []; let ok = true;
+      if (!cfg) return { ok: false, lines: [`✗ الإعدادات ناقصة (الرابط أو المفتاح).`] };
+      try {
+        const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 10000);
+        const r = await fetch(cfg.url + `/auth/v1/settings`, { headers: { apikey: cfg.anonKey }, signal: ctrl.signal });
+        clearTimeout(to);
+        if (r.ok) {
+          const j = await r.json().catch(() => ({}));
+          lines.push(`✓ الاتصال بالخادم ناجح والمفتاح مقبول.`);
+          if (j && j.disable_signup) lines.push(`ℹ إنشاء الحسابات الجديدة معطّل في إعدادات Supabase (Authentication → Providers → Email).`);
+          if (j && j.external && j.external.email === false) { ok = false; lines.push(`✗ مزوّد البريد/كلمة المرور غير مفعّل في Supabase.`); }
+        } else if (r.status === 401 || r.status === 403) { ok = false; lines.push(`✗ المفتاح مرفوض (HTTP ${r.status}). تأكد أنه anon/publishable الصحيح لهذا المشروع.`); }
+        else { ok = false; lines.push(`✗ استجابة غير متوقعة من الخادم (HTTP ${r.status}).`); }
+      } catch (e) { ok = false; lines.push(`✗ تعذر الوصول إلى ${cfg.url}: ` + (e && e.name === `AbortError` ? `انتهت المهلة.` : `تحقق من الإنترنت ومن صحة الرابط.`)); }
+      const bucket = uvBucketName();
+      if (ok && uvSupabase && uvSession && uvSession.user) {
+        try {
+          const { error: listError } = await uvSupabase.storage.from(bucket).list(uvSession.user.id, { limit: 1 });
+          if (listError) {
+            ok = false;
+            lines.push(`✗ قراءة مجلد حسابك في مساحة "${bucket}": ` + uvStorageErrHint(listError));
+          } else {
+            lines.push(`✓ مساحة الملفات "${bucket}" متاحة لحسابك.`);
+            // Check the exact cloud-state object used by the app. This is read-only:
+            // it never creates, overwrites, or deletes the user's backup.
+            try {
+              const { data: stateBlob, error: stateError } = await uvSupabase.storage.from(bucket).download(uvStatePath());
+              if (stateError) {
+                if (uvIsNotFound(stateError)) {
+                  lines.push(`ℹ ملف النسخة السحابية الأولى غير موجود حالياً؛ سيحاول التطبيق إنشاءه تلقائياً عند تسجيل الدخول.`);
+                } else {
+                  ok = false;
+                  lines.push(`✗ تعذرت قراءة ملف النسخة السحابية (${uvStatePath()}): ` + uvStorageErrHint(stateError));
+                }
+              } else if (stateBlob) {
+                try {
+                  const saved = JSON.parse(await stateBlob.text());
+                  if (saved && saved.owner && saved.owner !== uvSession.user.id) {
+                    ok = false;
+                    lines.push(`✗ ملف النسخة السحابية موجود لكنه لا يطابق حسابك الحالي.`);
+                  } else {
+                    lines.push(`✓ ملف النسخة السحابية موجود ويمكن قراءته.`);
+                  }
+                } catch (_) {
+                  ok = false;
+                  lines.push(`✗ ملف النسخة السحابية موجود لكن محتواه ليس JSON صالحاً.`);
+                }
+              } else {
+                lines.push(`ℹ لم يُرجع الخادم ملف النسخة السحابية؛ سيُعاد فحصه عند تسجيل الدخول.`);
+              }
+            } catch (stateException) {
+              ok = false;
+              lines.push(`✗ فشل فحص ملف النسخة السحابية: ` + uvStorageErrHint(stateException));
+            }
+          }
+        } catch (e) {
+          ok = false;
+          lines.push(`✗ مساحة الملفات: ` + uvStorageErrHint(e));
+        }
+      } else if (ok) lines.push(`ℹ فحص مساحة الملفات وملف النسخة السحابية يتم بعد تسجيل الدخول.`);
+      return { ok, lines };
+    }
+
+    /* ---------- helpers ---------- */
+    function uvFilePath(fileId){
+      if (!uvSession?.user?.id) throw new Error(`لا توجد جلسة مستخدم فعالة.`);
+      const key = String(fileId ?? ``).trim();
+      if (!/^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,150}$/.test(key) || key === `.` || key === `..`) throw new Error(`معرّف الملف غير صالح.`);
+      return `${uvSession.user.id}/${key}`;
+    }
+    function uvBinaryLocalKey(fileId){ return uvSession?.user?.id ? `${uvSession.user.id}::${fileId}` : String(fileId); }
+    function uvNormalizeRole(role){ return [`admin`,`head`,`professor`,`staff`].includes(role) ? role : `staff`; }
+    function uvIsAdmin(){ return !!(uvProfile && uvProfile.role === `admin`); }
+    function uvIsNotFound(error){ return !!error && (/not found|404|does not exist/i.test(String(error.message || ``)) || String(error.statusCode || error.status || ``) === `404`); }
+    function uvShowAuth(message, kind){
+      document.body.classList.add(`uv-locked`);
+      const el = document.getElementById(`uv-auth-screen`); if (el) el.style.display = `flex`;
+      if (typeof message === `string`) {
+        const msg = document.getElementById(`uv-auth-msg`);
+        if (msg) { msg.textContent = message; msg.className = kind === `ok` ? `ok` : kind === `info` ? `info` : ``; }
+      }
+    }
+    function uvHideAuth(){ document.body.classList.remove(`uv-locked`); const el = document.getElementById(`uv-auth-screen`); if (el) el.style.display = `none`; }
+    function uvSetCloudStatus(text, connected = false){
+      const el = document.getElementById(`uv-cloud-status`);
+      if (el) { el.textContent = text; el.style.background = connected ? `#e6f4ed` : `#f5e9e8`; el.style.color = connected ? `#17613c` : `#8b2c28`; el.title = text; }
+    }
+    function uvSetSync(state){
+      if (!uvCloudReady) return;
+      const hhmm = new Date().toLocaleTimeString([], { hour: `2-digit`, minute: `2-digit` });
+      if (state === `saving`) uvSetCloudStatus(`جارٍ الحفظ…`, true);
+      else if (state === `saved`) uvSetCloudStatus(`${uvBaseStatus} · تم الحفظ ${hhmm}`, true);
+      else if (state === `error`) uvSetCloudStatus(`فشل الحفظ السحابي — ستُعاد المحاولة`, false);
+      else uvSetCloudStatus(uvBaseStatus, true);
+    }
+    function uvDropSessionBlobs(){
+      Object.values(sessionBlobs).forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} });
+      Object.keys(sessionBlobs).forEach(k => delete sessionBlobs[k]);
+    }
+    function uvLoadScript(src){
+      return new Promise((resolve, reject) => {
+        const s = document.createElement(`script`); s.src = src; s.onload = () => resolve(); s.onerror = () => { s.remove(); reject(new Error(`load failed: ` + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    async function uvLoadSupabaseLib(){
+      for (const src of UV_SUPABASE_LIBS) {
+        if (window.supabase && window.supabase.createClient) return;
+        try { await uvLoadScript(src); } catch (_) {}
+      }
+      if (!(window.supabase && window.supabase.createClient)) throw new Error(`تعذر تحميل مكتبة Supabase. تحقق من الإنترنت.`);
+    }
+    async function uvEnsureClient(){
+      const cfg = uvGetConfig(); if (!cfg) throw new Error(`إعداد الاتصال غير مكتمل`);
+      if (!(window.supabase && window.supabase.createClient)) await uvLoadSupabaseLib();
+      const sig = cfg.url + `|` + cfg.anonKey;
+      if (uvSupabase && uvSupabaseSig === sig) return uvSupabase;
+      uvSupabase = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      uvSupabaseSig = sig;
+      uvSupabase.auth.onAuthStateChange(uvOnAuthEvent);
+      return uvSupabase;
+    }
+    function uvOnAuthEvent(event, session){
+      if (event === `PASSWORD_RECOVERY`) {
+        uvRecoveryPending = true; if (session) uvSession = session;
+        setTimeout(() => { uvSetAuthMode(`recovery`); uvShowAuth(`أدخل كلمة مرور جديدة لحسابك.`, `info`); }, 0);
+        return;
+      }
+      if (event === `SIGNED_OUT`) { if (!uvLoggingOut && uvCloudReady) setTimeout(() => uvResetSessionState(`انتهت الجلسة. سجّل الدخول مجدداً.`), 0); return; }
+      if (session && uvSession && session.user && uvSession.user && session.user.id === uvSession.user.id) uvSession = session;
+    }
+    function uvResetSessionState(message){
+      clearTimeout(saveTimer); saveTimer = null; uvDirty = false;
+      uvDropSessionBlobs();
+      uvSession = null; uvProfile = null; uvCloudReady = false; uvRev = 0;
+      appState = createEmptyState();
+      const logout = document.getElementById(`uv-logout-btn`); if (logout) logout.style.display = `none`;
+      renderApp(); uvSetAuthMode(`login`);
+      const pw = document.getElementById(`uv-password`); if (pw) pw.value = ``;
+      uvShowAuth(message || ``, `info`); uvSetCloudStatus(`غير متصل`);
+    }
+
+    /* ---------- auth screen modes ---------- */
+    function uvSetAuthMode(mode){
+      uvAuthMode = mode;
+      const $ = (id) => document.getElementById(id);
+      const signup = mode === `signup`, recovery = mode === `recovery`;
+      $(`uv-tab-login`).classList.toggle(`is-on`, mode === `login`);
+      $(`uv-tab-signup`).classList.toggle(`is-on`, signup);
+      $(`uv-row-name`).hidden = !signup;
+      $(`uv-row-email`).hidden = recovery;
+      $(`uv-row-pass2`).hidden = !(signup || recovery);
+      $(`uv-reset-btn`).hidden = mode !== `login`;
+      $(`uv-lbl-pass`).textContent = recovery ? `كلمة المرور الجديدة` : `كلمة المرور`;
+      $(`uv-password`).autocomplete = (signup || recovery) ? `new-password` : `current-password`;
+      $(`uv-login-btn`).textContent = signup ? `إنشاء الحساب` : recovery ? `تحديث كلمة المرور` : `تسجيل الدخول`;
+      $(`uv-auth-intro`).textContent = signup ? `أنشئ حسابك الخاص — بياناتك وملفاتك لا يراها غيرك.` : recovery ? `اختر كلمة مرور جديدة.` : `سجّل الدخول إلى نظام الأرشفة الجامعية`;
+    }
+    function uvSubmitAuth(){ if (uvAuthMode === `signup`) return uvSignup(); if (uvAuthMode === `recovery`) return uvUpdatePassword(); return uvLogin(); }
+    function uvBusy(on, label){ const b = document.getElementById(`uv-login-btn`); if (!b) return; b.disabled = on; if (on) { b.dataset.l = b.textContent; b.textContent = label; } else if (b.dataset.l) { b.textContent = b.dataset.l; } }
+    function uvValidEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+
+    function uvStartDemo(){
+      uvDemoMode = true; try { localStorage.setItem(`univault_demo_active`, `1`); } catch (_) {}
+      uvCloudReady = false; uvSession = null; uvProfile = { role: `admin`, full_name: `عرض تجريبي` };
+      try { const saved = localStorage.getItem(UV_DEMO_KEY); appState = uvSanitizeState(saved ? JSON.parse(saved) : createEmptyState()); }
+      catch (_) { appState = createEmptyState(); }
+      appState.activeRole = `admin`;
+      uvHideAuth(); uvSetCloudStatus(`عرض تجريبي محلي — لا يوجد اتصال سحابي`, false);
+      const logout = document.getElementById(`uv-logout-btn`); if (logout) { logout.style.display = `inline-flex`; logout.textContent = `إنهاء العرض`; }
+      renderApp(); showBanner(`دخلت إلى العرض التجريبي. البيانات تُحفظ على هذا الجهاز فقط ولا تُرفع إلى السحابة.`, `info`);
+    }
+    async function uvBoot(message, kind){
+      if (!uvConfigValid()) {
+        uvSetCloudStatus(`إعداد الاتصال مطلوب`);
+        uvShowAuth(`اضغط «إعداد الاتصال السحابي» وأدخل رابط مشروع Supabase والمفتاح العام anon (لا تضع service_role).`);
+        const p = document.getElementById(`uv-config-panel`); if (p && p.style.display === `none`) uvToggleConfig();
+        return false;
+      }
+      try { await uvEnsureClient(); }
+      catch (e) { uvShowAuth(uvErr(e)); uvSetCloudStatus(`غير متصل`); return false; }
+      let session = null;
+      try { const r = await uvSupabase.auth.getSession(); if (r.error) throw r.error; session = r.data.session; }
+      catch (e) { uvShowAuth(uvErr(e)); uvSetCloudStatus(`غير متصل`); return false; }
+      uvSession = session;
+      if (uvRecoveryPending || /type=recovery/.test(location.hash || ``)) { uvSetAuthMode(`recovery`); uvShowAuth(`أدخل كلمة مرور جديدة لحسابك.`, `info`); return false; }
+      if (!session) { uvSetCloudStatus(`غير مسجّل الدخول`); uvShowAuth(message, kind); return false; }
+      return await uvLoadUserAndState();
+    }
+
+    // Cloud state is stored as a per-user JSON object inside the private Storage bucket (path = <user-id>/...).
+    // Storage RLS (see supabase_setup.sql) makes each user's folder invisible to everyone else.
+    function uvStatePath(){ return uvFilePath(`_univault-state.json`); }
+    function uvLocalStateKey(){ return uvSession?.user?.id ? `${STORAGE_KEY}::${uvSession.user.id}` : null; }
+
+    function uvSanitizeState(raw){
+      const base = createEmptyState();
+      const s = (raw && typeof raw === `object` && !Array.isArray(raw)) ? raw : {};
+      const out = Object.assign(base, s);
+      out.lang = out.lang === `en` ? `en` : `ar`;
+      out.subTab = Object.assign({}, createEmptyState().subTab, (s.subTab && typeof s.subTab === `object`) ? s.subTab : {});
+      out.aiState = Object.assign({}, createEmptyState().aiState, (s.aiState && typeof s.aiState === `object`) ? s.aiState : {});
+      if (!Array.isArray(out.aiState.lastQuiz)) out.aiState.lastQuiz = [];
+      const TABS = [`dashboard`,`archive`,`admin`,`toolkit`,`ai`,`rbac`,`security`,`subscriptions`];
+      if (!TABS.includes(out.activeTab)) out.activeTab = `dashboard`;
+      if (!PLANS[out.selectedPlan]) out.selectedPlan = `free`;
+      out.activeRole = uvNormalizeRole(out.activeRole);
+      const prefixes = { folders: `fld`, documents: `doc`, trash: `doc`, staff: `st`, courses: `crs`, correspondence: `let`, meetings: `mtg`, grades: `grd`, attendance: `att`, quizzes: `qz`, notes: `note`, calendarEvents: `cal`, auditLogs: `log`, pdfItems: `pdf` };
+      for (const [k, prefix] of Object.entries(prefixes)) {
+        out[k] = (Array.isArray(out[k]) ? out[k] : []).filter(x => x && typeof x === `object`);
+        const seen = new Set();
+        out[k].forEach(item => {
+          if (typeof item.id !== `string` || !UV_ID_RE.test(item.id) || item.id.includes(`:`) || seen.has(item.id)) item.id = genId(prefix);
+          seen.add(item.id);
+        });
+      }
+      const str = (v) => (v === null || v === undefined) ? `` : String(v);
+      out.documents.concat(out.trash).forEach(d => {
+        [`title`,`refNumber`,`category`,`tags`,`fileName`,`mimeType`,`textContent`,`createdAt`].forEach(f => { d[f] = str(d[f]); });
+        d.sizeBytes = Number(d.sizeBytes) || 0;
+        d.folderId = str(d.folderId) || `all`;
+        if (typeof d.binaryKey !== `string` || !UV_ID_RE.test(d.binaryKey)) d.binaryKey = d.id;
+        if (!Array.isArray(d.versions) || !d.versions.length) d.versions = [{ ver: 1, binaryKey: d.binaryKey, fileName: d.fileName, sizeBytes: d.sizeBytes, date: d.createdAt }];
+        d.versions = d.versions.filter(v => v && typeof v === `object`).map((v, i) => ({
+          ver: Number(v.ver) || i + 1,
+          binaryKey: (typeof v.binaryKey === `string` && UV_ID_RE.test(v.binaryKey)) ? v.binaryKey : d.binaryKey,
+          fileName: str(v.fileName), sizeBytes: Number(v.sizeBytes) || 0, date: str(v.date)
+        }));
+      });
+      out.folders.forEach(f => { f.name = str(f.name); f.parentId = str(f.parentId); });
+      out.grades.forEach(g => { g.mid = Number(g.mid) || 0; g.final = Number(g.final) || 0; });
+      if (!out.rbacMatrix || typeof out.rbacMatrix !== `object`) out.rbacMatrix = JSON.parse(JSON.stringify(DEFAULT_RBAC));
+      for (const role of Object.keys(DEFAULT_RBAC)) {
+        if (!Array.isArray(out.rbacMatrix[role])) out.rbacMatrix[role] = DEFAULT_RBAC[role].slice();
+        out.rbacMatrix[role] = out.rbacMatrix[role].filter(m => TABS.includes(m));
+      }
+      if (out.selectedFolderId !== `all` && !out.folders.some(f => f.id === out.selectedFolderId)) out.selectedFolderId = `all`;
+      if (!out.documents.some(d => d.id === out.previewDocId)) out.previewDocId = null;
+      if (!out.documents.some(d => d.id === out.editingDocId)) out.editingDocId = null;
+      return out;
+    }
+
+    async function uvLoadUserAndState(){
+      if (!uvSession?.user) { uvShowAuth(`سجّل الدخول أولاً`); return false; }
+      const user = uvSession.user;
+      uvDropSessionBlobs();
+      let profile = { id: user.id, full_name: user.user_metadata?.full_name || user.user_metadata?.name || user.email || ``, role: `staff` };
+      try {
+        const { data, error } = await uvSupabase.from(`profiles`).select(`id,role,full_name`).eq(`id`, user.id).maybeSingle();
+        if (!error && data) profile = { ...profile, ...data };
+      } catch (e) { console.warn(`Optional profile lookup unavailable; using least-privileged role`, e); }
+      uvProfile = profile; uvProfile.role = uvNormalizeRole(profile.role);
+      const logout = document.getElementById(`uv-logout-btn`); if (logout) logout.style.display = `inline-flex`;
+      let dl;
+      try { dl = await uvSupabase.storage.from(uvBucketName()).download(uvStatePath()); }
+      catch (e) { dl = { data: null, error: e }; }
+      const { data: blob, error } = dl;
+      if (error) {
+        if (!uvIsNotFound(error)) {
+          uvShowAuth(`تعذر تحميل بياناتك السحابية: ` + uvStorageErrHint(error));
+          uvCloudReady = false; return false;
+        }
+        // First login on this account: start from this user's own local cache if any (never a shared cache).
+        let cached = null; const lk = uvLocalStateKey();
+        try { cached = lk ? localStorage.getItem(lk) : null; } catch (_) {}
+        try { appState = uvSanitizeState(cached ? JSON.parse(cached) : {}); } catch (_) { appState = uvSanitizeState({}); }
+        appState.activeRole = uvProfile.role; uvRev = 0; uvCloudReady = true;
+        const ok = await uvCloudSave(true);
+        if (!ok) { uvCloudReady = false; uvShowAuth(`تعذر إنشاء النسخة السحابية الأولى. ` + uvStorageErrHint(uvLastSaveError || ``)); return false; }
+      } else {
+        try {
+          const parsed = JSON.parse(await blob.text());
+          if (parsed && parsed.owner && parsed.owner !== user.id) { uvShowAuth(`رُفض تحميل ملف بيانات لا يخص حسابك.`); uvCloudReady = false; return false; }
+          appState = uvSanitizeState((parsed && parsed.state) || parsed || {});
+          uvRev = Number(parsed && parsed.rev) || 0;
+        } catch (e) { uvShowAuth(`ملف بيانات السحابة غير صالح أو تالف.`); uvCloudReady = false; return false; }
+        appState.activeRole = uvProfile.role; uvCloudReady = true;
+      }
+      try { const lk = uvLocalStateKey(); if (lk) localStorage.setItem(lk, JSON.stringify(appState)); } catch (e) { console.warn(`Local cache update failed`, e); }
+      document.documentElement.lang = appState.lang;
+      uvBaseStatus = `متصل · ` + (user.email || `حسابك`);
+      uvHideAuth(); uvSetCloudStatus(uvBaseStatus, true); uvSetAuthMode(`login`);
+      const pw = document.getElementById(`uv-password`), pw2 = document.getElementById(`uv-password2`); if (pw) pw.value = ``; if (pw2) pw2.value = ``;
+      renderApp();
+      return true;
+    }
+
+    async function uvLogin(){
+      const email = document.getElementById(`uv-email`).value.trim(), password = document.getElementById(`uv-password`).value;
+      if (!email || !password) { uvShowAuth(`اكتب البريد وكلمة المرور`); return; }
+      if (!uvValidEmail(email)) { uvShowAuth(`صيغة البريد الإلكتروني غير صحيحة`); return; }
+      uvBusy(true, `جارٍ الدخول…`);
+      try {
+        if (!uvConfigValid()) { await uvBoot(); return; }
+        await uvEnsureClient();
+        const { data, error } = await uvSupabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        uvSession = data.session;
+        uvShowAuth(`جارٍ تحميل بياناتك…`, `info`);
+        await uvLoadUserAndState();
+      } catch (e) { uvShowAuth(uvErr(e)); }
+      finally { uvBusy(false); }
+    }
+    async function uvSignup(){
+      const name = document.getElementById(`uv-fullname`).value.trim();
+      const email = document.getElementById(`uv-email`).value.trim();
+      const pw = document.getElementById(`uv-password`).value, pw2 = document.getElementById(`uv-password2`).value;
+      if (!uvValidEmail(email)) { uvShowAuth(`اكتب بريداً إلكترونياً صحيحاً`); return; }
+      if (pw.length < 8) { uvShowAuth(`كلمة المرور يجب ألا تقل عن 8 أحرف`); return; }
+      if (pw !== pw2) { uvShowAuth(`كلمتا المرور غير متطابقتين`); return; }
+      uvBusy(true, `جارٍ إنشاء الحساب…`);
+      try {
+        if (!uvConfigValid()) { await uvBoot(); return; }
+        await uvEnsureClient();
+        const { data, error } = await uvSupabase.auth.signUp({ email, password: pw, options: { data: { full_name: name }, emailRedirectTo: uvRedirectUrl() } });
+        if (error) throw error;
+        if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) { uvShowAuth(`هذا البريد مسجّل مسبقاً. استخدم تسجيل الدخول أو «نسيت كلمة المرور».`); return; }
+        if (data && data.session) { uvSession = data.session; uvShowAuth(`تم إنشاء الحساب. جارٍ تجهيز مساحتك…`, `ok`); await uvLoadUserAndState(); return; }
+        uvSetAuthMode(`login`);
+        uvShowAuth(`تم إنشاء الحساب. أرسلنا رسالة تأكيد إلى ${email}؛ افتحها ثم سجّل الدخول.`, `ok`);
+      } catch (e) { uvShowAuth(uvErr(e)); }
+      finally { uvBusy(false); }
+    }
+    async function uvUpdatePassword(){
+      const pw = document.getElementById(`uv-password`).value, pw2 = document.getElementById(`uv-password2`).value;
+      if (pw.length < 8) { uvShowAuth(`كلمة المرور يجب ألا تقل عن 8 أحرف`); return; }
+      if (pw !== pw2) { uvShowAuth(`كلمتا المرور غير متطابقتين`); return; }
+      uvBusy(true, `جارٍ التحديث…`);
+      try {
+        await uvEnsureClient();
+        const { error } = await uvSupabase.auth.updateUser({ password: pw });
+        if (error) throw error;
+        uvRecoveryPending = false;
+        try { history.replaceState(null, ``, location.pathname + location.search); } catch (_) {}
+        const r = await uvSupabase.auth.getSession(); uvSession = r.data.session;
+        uvSetAuthMode(`login`);
+        if (uvSession) { uvShowAuth(`تم تحديث كلمة المرور.`, `ok`); await uvLoadUserAndState(); }
+        else uvShowAuth(`تم تحديث كلمة المرور. سجّل الدخول.`, `ok`);
+      } catch (e) { uvShowAuth(uvErr(e)); }
+      finally { uvBusy(false); }
+    }
+    async function uvResetPassword(){
+      const email = document.getElementById(`uv-email`).value.trim();
+      if (!uvValidEmail(email)) { uvShowAuth(`اكتب بريدك الإلكتروني أولاً`); return; }
+      try {
+        if (!uvConfigValid()) { await uvBoot(); return; }
+        await uvEnsureClient();
+        const redirectTo = uvRedirectUrl();
+        const { error } = await uvSupabase.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
+        if (error) throw error;
+        uvShowAuth(`إذا كان الحساب موجوداً، ستصلك رسالة إعادة تعيين كلمة المرور.`, `ok`);
+      } catch (e) { uvShowAuth(uvErr(e)); }
+    }
+    async function uvLogout(){
+      if (uvDemoMode) { clearTimeout(saveTimer); saveTimer = null; uvDemoMode = false; try { localStorage.removeItem(`univault_demo_active`); } catch (_) {} uvResetSessionState(`تم إنهاء العرض التجريبي`); return; }
+      clearTimeout(saveTimer); saveTimer = null;
+      let flushed = true;
+      if (uvCloudReady && uvSession) { try { await persistState(); } catch (_) {} flushed = !uvDirty; }
+      if (!flushed && !confirm(`تعذر حفظ آخر تغييراتك في السحابة. الخروج الآن قد يفقدها. هل تريد الخروج رغم ذلك؟`)) return;
+      uvLoggingOut = true;
+      try {
+        // Remove this user's local copies on exit so a shared device keeps nothing (cloud data is untouched).
+        if (flushed) { try { const lk = uvLocalStateKey(); if (lk) localStorage.removeItem(lk); await clearBinaryFiles(); } catch (_) {} }
+        if (uvSupabase) await uvSupabase.auth.signOut();
+      } catch (e) { console.warn(`signOut`, e); }
+      finally { uvLoggingOut = false; }
+      uvResetSessionState(`تم تسجيل الخروج`);
+    }
+
+    /* ---------- cloud save / refresh ---------- */
+    let uvCloudSaveChain = Promise.resolve();
+    let uvLastSaveError = null;
+    function uvCloudSave(quiet = false){
+      if (!uvCloudReady || !uvSession) return Promise.resolve(false);
+      const userId = uvSession.user.id, path = uvStatePath(), seq = uvChangeSeq, rev = ++uvRev;
+      const payload = { version: 2, owner: userId, rev, saved_at: new Date().toISOString(), state: JSON.parse(JSON.stringify(appState)) };
+      const blob = new Blob([JSON.stringify(payload)], { type: `application/json` });
+      const upload = async () => {
+        if (!uvSupabase || !uvSession || uvSession.user.id !== userId) return false;
+        uvSetSync(`saving`);
+        const { error } = await uvSupabase.storage.from(uvBucketName()).upload(path, blob, { upsert: true, contentType: `application/json` });
+        if (error) throw error;
+        if (seq === uvChangeSeq) uvDirty = false;
+        uvSetSync(`saved`);
+        return true;
+      };
+      const result = uvCloudSaveChain.then(upload, upload);
+      uvCloudSaveChain = result.catch(() => false);
+      return result.catch(error => {
+        console.error(`Cloud save failed`, error); uvLastSaveError = error; uvSetSync(`error`);
+        if (!quiet) showBanner(`فشل الحفظ السحابي: ` + uvStorageErrHint(error), `err`);
+        return false;
+      });
+    }
+    async function uvRefreshFromCloud(){
+      if (!uvCloudReady || !uvSession || uvDirty || saveTimer || uvRefreshing || !navigator.onLine) return;
+      uvRefreshing = true;
+      try {
+        const { data: blob, error } = await uvSupabase.storage.from(uvBucketName()).download(uvStatePath());
+        if (error || !blob) return;
+        const parsed = JSON.parse(await blob.text());
+        if (!parsed || parsed.owner !== uvSession.user.id || !(Number(parsed.rev) > uvRev) || uvDirty || saveTimer) return;
+        const keep = { activeTab: appState.activeTab, subTab: appState.subTab, lang: appState.lang, activeRole: appState.activeRole, selectedFolderId: appState.selectedFolderId };
+        appState = uvSanitizeState(parsed.state || {});
+        Object.assign(appState, { subTab: Object.assign({}, appState.subTab, keep.subTab), lang: keep.lang, activeRole: keep.activeRole });
+        if (hasPermission(keep.activeTab)) appState.activeTab = keep.activeTab;
+        if (appState.folders.some(f => f.id === keep.selectedFolderId)) appState.selectedFolderId = keep.selectedFolderId;
+        uvRev = Number(parsed.rev);
+        try { const lk = uvLocalStateKey(); if (lk) localStorage.setItem(lk, JSON.stringify(appState)); } catch (_) {}
+        renderApp();
+        showBanner(`تم تحديث بياناتك من السحابة (تغييرات من جهاز آخر).`, `ok`);
+      } catch (e) { console.warn(`refresh skipped`, e); }
+      finally { uvRefreshing = false; }
+    }
+    function uvFlushNow(){ if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; persistState(); } }
+    async function uvCloudFetchFile(fileId){
+      if (!uvCloudReady) return null;
+      const { data, error } = await uvSupabase.storage.from(uvBucketName()).download(uvFilePath(fileId));
+      if (error) {
+        if (uvIsNotFound(error)) return null;
+        throw new Error(`تعذر تنزيل الملف من السحابة: ` + uvStorageErrHint(error));
+      }
+      return data;
+    }
+
+    let appState = createEmptyState();
+    let saveTimer = null;
+
+    function t(keyPath) {
+      const langObj = I18N[appState.lang] || I18N.ar;
+      const parts = keyPath.split(`.`);
+      let cur = langObj;
+      for (const p of parts) {
+        if (cur && Object.prototype.hasOwnProperty.call(cur, p)) cur = cur[p];
+        else return keyPath;
+      }
+      return cur;
+    }
+
+    function arEn(arText, enText) {
+      return appState.lang === `ar` ? arText : enText;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function genId(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function nowISO() {
+      return new Date().toLocaleString(appState.lang === `ar` ? `ar-IQ` : `en-US`, {
+        year: `numeric`, month: `2-digit`, day: `2-digit`, hour: `2-digit`, minute: `2-digit`
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return `0 B`;
+      const units = [`B`, `KB`, `MB`, `GB`];
+      let i = 0;
+      let val = bytes;
+      while (val >= 1024 && i < units.length - 1) { val /= 1024; i++; }
+      return `${val.toFixed(i === 0 ? 0 : 2)} ${units[i]}`;
+    }
+
+    function showBanner(msg, type) {
+      const el = document.getElementById(`global-status`);
+      if (!el) return;
+      el.className = `status-banner ${type === `err` ? `is-err` : `is-ok`}`;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="btn btn-sm btn-secondary" onclick="hideBanner()">${arEn(`إغلاق`, `Dismiss`)}</button>`;
+      el.style.display = `flex`;
+    }
+
+    function hideBanner() {
+      const el = document.getElementById(`global-status`);
+      if (el) el.style.display = `none`;
+    }
+
+    function logAudit(actionAr, actionEn, target) {
+      appState.auditLogs.unshift({
+        id: genId(`log`),
+        time: nowISO(),
+        role: appState.activeRole,
+        actionAr,
+        actionEn,
+        target: target || `-`
+      });
+      if (appState.auditLogs.length > 200) appState.auditLogs.length = 200;
+    }
+
+    const STORAGE_KEY = `univault_standalone_v1`;
+    const BINARY_DB_NAME = `UniVaultBinaryStore`;
+    const BINARY_STORE_NAME = `documents`;
+
+    function openBinaryDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error(`IndexedDB unavailable`));
+        const request = indexedDB.open(BINARY_DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(BINARY_STORE_NAME)) db.createObjectStore(BINARY_STORE_NAME);
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error(`Database open failed`));
+      });
+    }
+
+    async function saveBinaryFile(id, file) {
+      // Cloud first: in a signed-in session the upload must be confirmed remotely; never report success on a silent failure.
+      if (uvCloudReady && uvSession) {
+        const { error } = await uvSupabase.storage.from(uvBucketName()).upload(uvFilePath(id), file, { upsert: true, contentType: file.type || `application/octet-stream` });
+        if (error) throw new Error(`فشل رفع الملف إلى مساحة "${uvBucketName()}": ${uvStorageErrHint(error)}`);
+      }
+      // Local device cache is best-effort when the cloud copy exists.
+      try {
+        const db = await openBinaryDB();
+        const localKey = uvBinaryLocalKey(id);
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(BINARY_STORE_NAME, `readwrite`);
+          tx.objectStore(BINARY_STORE_NAME).put(file, localKey);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error || new Error(`File save failed`));
+          tx.onabort = () => reject(tx.error || new Error(`File save aborted`));
+        }).finally(() => db.close());
+      } catch (e) {
+        if (!(uvCloudReady && uvSession)) throw e;
+        console.warn(`Local file cache unavailable; cloud copy is stored`, e);
+      }
+      return true;
+    }
+
+    async function getBinaryFile(id) {
+      let cloudError = null;
+      if (uvCloudReady) {
+        try { const remote = await uvCloudFetchFile(id); if (remote) return remote; }
+        catch (e) { cloudError = e; }
+      }
+      let local = null;
+      try {
+        const db = await openBinaryDB();
+        local = await new Promise((resolve, reject) => {
+          const tx = db.transaction(BINARY_STORE_NAME, `readonly`);
+          const req = tx.objectStore(BINARY_STORE_NAME).get(uvBinaryLocalKey(id));
+          req.onsuccess = () => { const value = req.result || null; db.close(); resolve(value); };
+          req.onerror = () => { db.close(); reject(req.error || new Error(`File read failed`)); };
+        });
+      } catch (e) { if (!cloudError) throw e; }
+      if (local) return local;
+      if (cloudError) throw cloudError;
+      return null;
+    }
+
+    async function deleteBinaryFile(id) {
+      // Do not report a successful purge while the remote object still exists.
+      if(uvCloudReady&&uvSession){
+        const {error}=await uvSupabase.storage.from(uvBucketName()).remove([uvFilePath(id)]);
+        if(error)throw new Error("فشل حذف الملف من السحابة: "+error.message);
+      }
+      const db = await openBinaryDB();
+      try{
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(BINARY_STORE_NAME, `readwrite`);
+          tx.objectStore(BINARY_STORE_NAME).delete(uvBinaryLocalKey(id));
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error || new Error("Local file deletion failed"));
+          tx.onabort = () => reject(tx.error || new Error("Local file deletion aborted"));
+        });
+      }finally{db.close();}
+    }
+
+    async function clearBinaryFiles() {
+      const db = await openBinaryDB();
+      const prefix=uvSession?.user?.id ? `${uvSession.user.id}::` : null;
+      try{
+        await new Promise((resolve,reject)=>{
+          const tx=db.transaction(BINARY_STORE_NAME,`readwrite`);
+          const store=tx.objectStore(BINARY_STORE_NAME);
+          const request=store.openCursor();
+          request.onsuccess=()=>{
+            const cursor=request.result;
+            if(!cursor)return;
+            // Never clear another authenticated user's local cache.
+            if(!prefix || (typeof cursor.key==="string" && cursor.key.startsWith(prefix)))cursor.delete();
+            cursor.continue();
+          };
+          request.onerror=()=>reject(request.error||new Error("Could not scan local files"));
+          tx.oncomplete=resolve;
+          tx.onerror=()=>reject(tx.error||new Error("Could not clear local files"));
+          tx.onabort=()=>reject(tx.error||new Error("Local clear aborted"));
+        });
+      }finally{db.close();}
+    }
+
+    async function uvDeliverBlob(blob, filename) {
+      // Native Android/iOS (Capacitor): WebViews ignore <a download>, so write to cache and open the share sheet.
+      const cap = window.Capacitor;
+      try {
+        if (cap && typeof cap.isNativePlatform === `function` && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+          const safe = String(filename || `file`).replace(/[\\/:*?"<>|\u0000-\u001f]/g, `_`) || `file`;
+          const r = await cap.Plugins.Filesystem.writeFile({ path: safe, data: await blobToBase64(blob), directory: `CACHE` });
+          await cap.Plugins.Share.share({ title: safe, url: r.uri, dialogTitle: safe });
+          return;
+        }
+      } catch (e) { console.warn(`Native share failed; using browser download`, e); }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function downloadContent(content, filename, contentType = `text/plain;charset=utf-8`) {
+      if (window.notebookAppApi && window.notebookAppApi.triggerFileDownload) {
+        window.notebookAppApi.triggerFileDownload({ content, contentType, encoding: `UTF-8`, filename });
+        return;
+      }
+      uvDeliverBlob(new Blob([content], { type: contentType }), filename);
+    }
+
+    async function persistState() {
+      try { if (uvDemoMode) localStorage.setItem(UV_DEMO_KEY, JSON.stringify(appState)); else { const lk = uvLocalStateKey(); if (lk) localStorage.setItem(lk, JSON.stringify(appState)); } }
+      catch (e) { console.warn(`Local cache write failed`, e); }
+      try { if (window.notebookAppApi && window.notebookAppApi.setAppState) await window.notebookAppApi.setAppState(appState); }
+      catch (e) { console.warn(e); }
+      if (!uvDemoMode) await uvCloudSave();
+    }
+
+    function scheduleSave() {
+      uvChangeSeq++; uvDirty = true;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { saveTimer = null; persistState(); }, 180);
+    }
+
+    function saveAndRender() {
+      scheduleSave();
+      renderApp();
+    }
+
+    function hasPermission(tabId) {
+      const list = appState.rbacMatrix[appState.activeRole] || [];
+      return list.includes(tabId);
+    }
+
+    function switchRole(role) {
+      if (!I18N.ar.roles[role]) return;
+      // Only the account's real role (from the server-side profile) may be previewed/switched, and only by an admin.
+      if (uvCloudReady && uvProfile && uvProfile.role !== `admin`) { appState.activeRole = uvProfile.role; renderApp(); showBanner(arEn(`تغيير الدور يحتاج مدير النظام`, `Changing the role requires a system admin`), `err`); return; }
+      appState.activeRole = role;
+      logAudit(`تبديل الدور النشط إلى ${I18N.ar.roles[role]}`, `Switched active role to ${I18N.en.roles[role]}`, role);
+      if (!hasPermission(appState.activeTab)) {
+        appState.activeTab = `dashboard`;
+      }
+      showBanner(arEn(`تم تفعيل دور: ${I18N.ar.roles[role]}`, `Active role set to: ${I18N.en.roles[role]}`), `ok`);
+      saveAndRender();
+    }
+
+    function switchLanguage(lang) {
+      appState.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === `ar` ? `rtl` : `ltr`;
+      saveAndRender();
+    }
+
+    function setTab(tabId) {
+      if (!hasPermission(tabId)) {
+        showBanner(t(`deniedBody`), `err`);
+        return;
+      }
+      appState.activeTab = tabId;
+      saveAndRender();
+    }
+
+    function setSubTab(moduleKey, subKey) {
+      appState.subTab[moduleKey] = subKey;
+      saveAndRender();
+    }
+
+    function getTotalStorageBytes() {
+      const allDocs = [...(appState.documents || []), ...(appState.trash || [])];
+      return allDocs.reduce((total, doc) => {
+        const versions = Array.isArray(doc.versions) && doc.versions.length
+          ? doc.versions
+          : [{ sizeBytes: doc.sizeBytes || 0 }];
+        return total + versions.reduce((sum, version) => sum + (Number(version.sizeBytes) || 0), 0);
+      }, 0);
+    }
+
+    function updateHeaderTexts() {
+      const setEl = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      setEl(`ui-kicker`, t(`kicker`));
+      setEl(`ui-title`, t(`title`));
+      setEl(`ui-lede`, t(`lede`));
+      setEl(`lbl-role-switch`, t(`roleLabel`));
+      setEl(`lbl-lang-switch`, t(`langLabel`));
+      setEl(`footer-sources`, t(`footerSources`));
+      setEl(`footer-storage-note`, t(`footerNote`));
+
+      const rSel = document.getElementById(`role-switcher`);
+      if (rSel) {
+        rSel.value = appState.activeRole;
+        rSel.disabled = !!(uvCloudReady && uvProfile && uvProfile.role !== `admin`);
+        const opts = rSel.options;
+        if (opts[0]) opts[0].text = arEn(`مدير النظام (System Admin)`, `System Admin`);
+        if (opts[1]) opts[1].text = arEn(`رئيس القسم (Dept. Head)`, `Department Head`);
+        if (opts[2]) opts[2].text = arEn(`التدريسي (Professor)`, `Faculty Professor`);
+        if (opts[3]) opts[3].text = arEn(`الموظف الإداري (Staff)`, `Admin Staff`);
+      }
+      const lSel = document.getElementById(`lang-switcher`);
+      if (lSel) lSel.value = appState.lang;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById(`side-nav`);
+      if (!nav) return;
+      const items = [
+        { id: `dashboard`, icon: `layout-dashboard`, count: `` },
+        { id: `archive`, icon: `folder-archive`, count: appState.documents.length },
+        { id: `admin`, icon: `building-2`, count: appState.staff.length + appState.correspondence.length },
+        { id: `toolkit`, icon: `graduation-cap`, count: appState.courses.length + appState.quizzes.length },
+        { id: `ai`, icon: `sparkles`, count: `` },
+        { id: `rbac`, icon: `shield-check`, count: `` },
+        { id: `security`, icon: `history`, count: appState.auditLogs.length },
+        { id: `subscriptions`, icon: `credit-card`, count: `` }
+      ];
+
+      nav.innerHTML = items.map(item => {
+        const allowed = hasPermission(item.id);
+        const active = appState.activeTab === item.id;
+        return `
+          <button type="button"
+            class="nav-btn ${active ? `is-active` : ``}"
+            ${!allowed ? `disabled` : ``}
+            onclick="setTab('${item.id}')">
+            <span class="nav-btn-label">
+              <i data-lucide="${item.icon}" width="18" height="18" aria-hidden="true"></i>
+              <span>${escapeHtml(t(`nav.${item.id}`))}</span>
+            </span>
+            ${item.count !== `` ? `<span class="nav-badge">${item.count}</span>` : (!allowed ? `<i data-lucide="lock" width="14" height="14" aria-hidden="true"></i>` : ``)}
+          </button>
+        `;
+      }).join(``) + `
+        <div class="nav-divider"></div>
+        <div class="role-summary-box">
+          <strong>${escapeHtml(t(`roles.${appState.activeRole}`))}</strong>
+          <div>${escapeHtml(t(`roleDesc.${appState.activeRole}`))}</div>
+        </div>
+      `;
+    }
+
+    /* ================= 1. DASHBOARD ================= */
+    function renderDashboard() {
+      const plan = PLANS[appState.selectedPlan] || PLANS.free;
+      const usedBytes = getTotalStorageBytes();
+      const quotaBytes = plan.storageMB * 1024 * 1024;
+      const pct = Math.min(100, (usedBytes / quotaBytes) * 100);
+      const totalUsers = appState.staff.length;
+      const recentDocs = appState.documents.slice(0, 5);
+      const recentLogs = appState.auditLogs.slice(0, 6);
+
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`لوحة التحكم العامة`, `Executive Dashboard`)}</h2>
+            <p class="section-subtitle">${arEn(`إحصائيات فورية وحقيقية مبنية على بياناتك المدخلة فقط — لا توجد أي أرقام افتراضية.`, `Real-time metrics calculated strictly from your workspace data — zero mock figures.`)}</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="setTab('archive')">
+              <i data-lucide="file-plus" width="16" height="16" aria-hidden="true"></i>
+              ${arEn(`رفع مستند جديد`, `Upload Document`)}
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportFullBackup()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              ${arEn(`تصدير نسخة JSON`, `Export JSON Backup`)}
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`إجمالي المستندات المؤرشفة`, `ARCHIVED DOCUMENTS`)}</span>
+            <span class="figure-value">${appState.documents.length}</span>
+            <span class="figure-delta">${arEn(`${appState.folders.length} مجلد · ${appState.trash.length} في المحذوفات`, `${appState.folders.length} folders · ${appState.trash.length} in trash`)}</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`الكادر التدريسي والإداري`, `FACULTY & STAFF`)}</span>
+            <span class="figure-value">${totalUsers}</span>
+            <span class="figure-delta">${arEn(`الحد الأقصى للخطة: ${plan.maxUsers === 9999 ? `غير محدود` : plan.maxUsers}`, `Plan cap: ${plan.maxUsers === 9999 ? `Unlimited` : plan.maxUsers}`)}</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`الكتب الرسمية والاجتماعات`, `CORRESPONDENCE & MEETINGS`)}</span>
+            <span class="figure-value">${appState.correspondence.length + appState.meetings.length}</span>
+            <span class="figure-delta">${arEn(`${appState.correspondence.length} كتاب رسمي · ${appState.meetings.length} محضر`, `${appState.correspondence.length} official letters · ${appState.meetings.length} minutes`)}</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`المساحة المستخدمة`, `STORAGE UTILIZATION`)}</span>
+            <span class="figure-value">${formatBytes(usedBytes)}</span>
+            <div class="meter-track"><div class="meter-fill ${pct > 85 ? `is-err` : pct > 60 ? `is-warn` : ``}" style="width:${pct.toFixed(1)}%"></div></div>
+            <span class="figure-delta">${arEn(`${pct.toFixed(2)}% من أصل ${plan.storageMB >= 1024 ? (plan.storageMB/1024) + ` GB` : plan.storageMB + ` MB`}`, `${pct.toFixed(2)}% of ${plan.storageMB >= 1024 ? (plan.storageMB/1024) + ` GB` : plan.storageMB + ` MB`}`)}</span>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`أحدث الملفات المرفوعة`, `RECENTLY ARCHIVED FILES`)}</span>
+            ${recentDocs.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`الأرشيف فارغ حالياً`, `No Archived Files Yet`)}</h3>
+                <p>${arEn(`لم تقم برفع أو تسجيل أي مستندات بعد. انتقل إلى قسم الأرشفة الإلكترونية لإنشاء هيكل المجلدات ورفع ملفاتك الأولى.`, `No documents have been uploaded yet. Open Electronic Archiving to create folders and upload your first files.`)}</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="setTab('archive')">${arEn(`ابدأ الأرشفة الآن`, `Start Archiving`)}</button>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`العنوان`, `Title`)}</th>
+                      <th>${arEn(`التصنيف`, `Category`)}</th>
+                      <th>${arEn(`الإصدار`, `Ver.`)}</th>
+                      <th>${arEn(`الحجم`, `Size`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${recentDocs.map(doc => `
+                      <tr>
+                        <td><strong>${escapeHtml(doc.title)}</strong></td>
+                        <td><span class="tag">${escapeHtml(doc.category)}</span></td>
+                        <td class="num-cell">v${doc.versions.length}</td>
+                        <td class="num-cell">${formatBytes(doc.sizeBytes)}</td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`آخر النشاطات المسجلة`, `RECENT ACTIVITY LOG`)}</span>
+            ${recentLogs.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`لا توجد نشاطات بعد`, `No Recorded Activity`)}</h3>
+                <p>${arEn(`سيتم تسجيل كل عملية إنشاء مجلد، رفع ملف، تعديل بيانات، أو تبديل دور هنا تلقائياً.`, `Every folder creation, upload, edit, or role change will appear here automatically.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`العملية`, `Action`)}</th>
+                      <th>${arEn(`الدور`, `Role`)}</th>
+                      <th>${arEn(`الوقت`, `Timestamp`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${recentLogs.map(l => `
+                      <tr>
+                        <td>${escapeHtml(arEn(l.actionAr, l.actionEn))}</td>
+                        <td><span class="tag tag-navy">${escapeHtml(t(`roles.${l.role}`))}</span></td>
+                        <td class="num-cell">${escapeHtml(l.time)}</td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================= 2. ELECTRONIC ARCHIVING ================= */
+    function renderArchive() {
+      const sub = appState.subTab.archive || `files`;
+      const searchEl = document.getElementById(`archive-search-input`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const filteredDocs = archiveFilterDocs(q);
+
+      const previewDoc = appState.documents.find(d => d.id === appState.previewDocId);
+      const editingDoc = appState.documents.find(d => d.id === appState.editingDocId);
+
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`الأرشفة الإلكترونية وإدارة الوثائق`, `Electronic Archiving & EDMS`)}</h2>
+            <p class="section-subtitle">${arEn(`بناء شجرة المجلدات الجامعية، رفع الملفات الحقيقية (PDF, Word, Excel, صور)، تتبع الإصدارات، وسلة المحذوفات.`, `Create dynamic institutional folders, upload real files, manage versions, and handle soft-deleted records.`)}</p>
+          </div>
+          <div class="subtab-bar">
+            <button type="button" class="subtab-btn ${sub === `files` ? `is-active` : ``}" onclick="setSubTab('archive','files')">${arEn(`المجلدات والوثائق (${appState.documents.length})`, `Folders & Files (${appState.documents.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `trash` ? `is-active` : ``}" onclick="setSubTab('archive','trash')">${arEn(`سلة المحذوفات (${appState.trash.length})`, `Recycle Bin (${appState.trash.length})`)}</button>
+          </div>
+        </div>
+
+        ${sub === `trash` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`سلة المحذوفات`, `RECYCLE BIN`)}</span>
+            ${appState.trash.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`سلة المحذوفات فارغة`, `Recycle Bin Is Empty`)}</h3>
+                <p>${arEn(`الملفات المحذوفة تُحفظ هنا مؤقتاً قبل الحذف النهائي لإمكانية استعادتها.`, `Soft-deleted documents appear here so they can be restored or purged permanently.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`العنوان`, `Title`)}</th>
+                      <th>${arEn(`اسم الملف`, `Filename`)}</th>
+                      <th>${arEn(`تاريخ الحذف`, `Deleted At`)}</th>
+                      <th>${arEn(`الإجراءات`, `Actions`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appState.trash.map(item => `
+                      <tr>
+                        <td><strong>${escapeHtml(item.title)}</strong></td>
+                        <td class="num-cell">${escapeHtml(item.fileName)}</td>
+                        <td class="num-cell">${escapeHtml(item.deletedAt || `-`)}</td>
+                        <td class="action-row">
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDoc('${item.id}')">${arEn(`استعادة`, `Restore`)}</button>
+                          <button type="button" class="btn btn-danger btn-sm" onclick="permanentDeleteDoc('${item.id}', this)">${arEn(`حذف نهائي`, `Purge`)}</button>
+                        </td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : `
+          <div class="two-col-grid">
+            <div class="figure-card">
+              <span class="figure-label">${arEn(`1. إنشاء مجلد / تصنيف جديد`, `1. CREATE DYNAMIC FOLDER`)}</span>
+              <form class="form-grid" onsubmit="handleCreateFolder(event)">
+                <div class="field">
+                  <label for="folder-name">${arEn(`اسم المجلد (الكلية / القسم / المرحلة)`, `Folder Name (Faculty / Dept / Year)`)}</label>
+                  <input id="folder-name" class="input" required placeholder="${arEn(`مثال: كلية الهندسة - قسم الحاسوب`, `e.g. College of Engineering - CS`)}" />
+                </div>
+                <div class="field">
+                  <label for="folder-parent">${arEn(`المجلد الأب (اختياري)`, `Parent Folder (Optional)`)}</label>
+                  <select id="folder-parent" class="select">
+                    <option value="">${arEn(`مستوى رئيسي (Root)`, `Root Level`)}</option>
+                    ${appState.folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join(``)}
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">${arEn(`إضافة مجلد`, `Create Folder`)}</button>
+              </form>
+
+              <div class="nav-divider"></div>
+              <span class="figure-label">${arEn(`هيكل المجلدات`, `FOLDER HIERARCHY`)}</span>
+              <div>
+                <div class="folder-tree-item ${appState.selectedFolderId === `all` ? `is-selected` : ``}" onclick="selectFolder('all')">
+                  <span>${arEn(`كل الوثائق`, `All Documents`)}</span>
+                  <span class="num-cell">${appState.documents.length}</span>
+                </div>
+                ${appState.folders.length === 0 ? `
+                  <p class="section-subtitle">${arEn(`لا توجد مجلدات مضافة بعد.`, `No folders created yet.`)}</p>
+                ` : appState.folders.map(f => {
+                  const count = appState.documents.filter(d => d.folderId === f.id).length;
+                  const parent = appState.folders.find(p => p.id === f.parentId);
+                  return `
+                    <div class="folder-tree-item ${appState.selectedFolderId === f.id ? `is-selected` : ``}" onclick="selectFolder('${f.id}')">
+                      <span>${parent ? `${escapeHtml(parent.name)} / ` : ``}${escapeHtml(f.name)}</span>
+                      <span class="action-row">
+                        <span class="num-cell">${count}</span>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteFolder('${f.id}', this)">${arEn(`حذف`, `Del`)}</button>
+                      </span>
+                    </div>
+                  `;
+                }).join(``)}
+              </div>
+            </div>
+
+            <div class="figure-card">
+              <span class="figure-label">${arEn(`2. رفع وأرشفة مستند جديد`, `2. UPLOAD & CLASSIFY DOCUMENT`)}</span>
+              <form class="form-grid" onsubmit="handleUploadDoc(event)">
+                <div class="field">
+                  <label for="doc-title">${arEn(`عنوان الوثيقة`, `Document Title`)}</label>
+                  <input id="doc-title" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="doc-ref">${arEn(`رقم الكتاب / المرجع`, `Reference Number`)}</label>
+                  <input id="doc-ref" class="input" />
+                </div>
+                <div class="field">
+                  <label for="doc-category">${arEn(`نوع الوثيقة`, `Document Type`)}</label>
+                  <select id="doc-category" class="select">
+                    <option value="${arEn(`كتاب رسمي`, `Official Letter`)}">${arEn(`كتاب رسمي`, `Official Letter`)}</option>
+                    <option value="${arEn(`محاضرة / منهج`, `Lecture / Syllabus`)}">${arEn(`محاضرة / منهج`, `Lecture / Syllabus`)}</option>
+                    <option value="${arEn(`أمر إداري`, `Admin Order`)}">${arEn(`أمر إداري`, `Admin Order`)}</option>
+                    <option value="${arEn(`بحث علمي`, `Research Paper`)}">${arEn(`بحث علمي`, `Research Paper`)}</option>
+                    <option value="${arEn(`جدول بيانات`, `Spreadsheet`)}">${arEn(`جدول بيانات`, `Spreadsheet`)}</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="doc-folder">${arEn(`المجلد المستهدف`, `Target Folder`)}</label>
+                  <select id="doc-folder" class="select">
+                    <option value="all">${arEn(`الأرشيف العام`, `General Archive`)}</option>
+                    ${appState.folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join(``)}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="doc-tags">${arEn(`الوسوم / السنة الدراسية`, `Tags / Academic Year`)}</label>
+                  <input id="doc-tags" class="input" />
+                </div>
+                <div class="field">
+                  <label for="doc-file">${arEn(`اختر ملفاً (PDF, Word, Excel, صورة, نص)`, `Select File (PDF, Office, Image, Text)`)}</label>
+                  <input id="doc-file" type="file" class="input" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp" required />
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="doc-notes">${arEn(`نص مستخلص أو ملاحظات (اختياري للبحث والذكاء الاصطناعي)`, `Extracted Text / Notes (Optional for AI & Search)`)}</label>
+                  <textarea id="doc-notes" class="textarea" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">${arEn(`حفظ وأرشفة الوثيقة`, `Archive Document`)}</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div class="form-grid" style="margin-bottom: var(--space-md);">
+              <div class="field">
+                <label for="archive-search-input">${arEn(`بحث سريع في الأرشيف`, `Search Archive Metadata & Tags`)}</label>
+                <input id="archive-search-input" class="input" value="${escapeHtml(q)}" oninput="uvArchiveSearchInput()" placeholder="${arEn(`ابحث بالعنوان، رقم الكتاب، الوسم...`, `Search title, ref #, tags...`)}" />
+              </div>
+              <div class="field">
+                <label for="archive-folder-filter">${arEn(`تصفية حسب المجلد`, `Filter by Folder`)}</label>
+                <select id="archive-folder-filter" class="select" onchange="selectFolder(this.value)">
+                  <option value="all" ${appState.selectedFolderId === `all` ? `selected` : ``}>${arEn(`جميع المجلدات`, `All Folders`)}</option>
+                  ${appState.folders.map(f => `<option value="${f.id}" ${appState.selectedFolderId === f.id ? `selected` : ``}>${escapeHtml(f.name)}</option>`).join(``)}
+                </select>
+              </div>
+            </div>
+
+            <div id="archive-results">${archiveResultsHtml(filteredDocs)}</div>
+          </div>
+
+          ${editingDoc ? `
+            <div class="figure-card">
+              <span class="figure-label">${arEn(`تعديل بيانات الوثيقة ورفع إصدار جديد`, `EDIT METADATA & ADD VERSION`)}</span>
+              <form class="form-grid" onsubmit="handleUpdateDoc(event, '${editingDoc.id}')">
+                <div class="field">
+                  <label for="edit-doc-title">${arEn(`العنوان`, `Title`)}</label>
+                  <input id="edit-doc-title" class="input" value="${escapeHtml(editingDoc.title)}" required />
+                </div>
+                <div class="field">
+                  <label for="edit-doc-ref">${arEn(`المرجع`, `Reference #`)}</label>
+                  <input id="edit-doc-ref" class="input" value="${escapeHtml(editingDoc.refNumber || ``)}" />
+                </div>
+                <div class="field">
+                  <label for="edit-doc-tags">${arEn(`الوسوم`, `Tags`)}</label>
+                  <input id="edit-doc-tags" class="input" value="${escapeHtml(editingDoc.tags || ``)}" />
+                </div>
+                <div class="field">
+                  <label for="edit-doc-file">${arEn(`رفع ملف لإصدار جديد (اختياري)`, `Upload New Version File (Optional)`)}</label>
+                  <input id="edit-doc-file" type="file" class="input" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp" />
+                </div>
+                <div class="action-row">
+                  <button type="submit" class="btn btn-primary">${arEn(`حفظ التعديلات`, `Save Changes`)}</button>
+                  <button type="button" class="btn btn-secondary" onclick="cancelEditDoc()">${arEn(`إلغاء`, `Cancel`)}</button>
+                </div>
+              </form>
+            </div>
+          ` : ``}
+
+          ${previewDoc ? `
+            <div class="figure-card">
+              <div class="action-row" style="justify-content:space-between;">
+                <span class="figure-label">${arEn(`معاينة الوثيقة وسجل الإصدارات`, `DOCUMENT PREVIEW & VERSION HISTORY`)} — ${escapeHtml(previewDoc.title)}</span>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="closePreviewDoc()">${arEn(`إغلاق المعاينة`, `Close Preview`)}</button>
+              </div>
+              <div class="preview-box" id="doc-preview-container">
+                ${renderPreviewContent(previewDoc)}
+              </div>
+              <div>
+                <strong>${arEn(`سجل الإصدارات (${previewDoc.versions.length})`, `Version History (${previewDoc.versions.length})`)}</strong>
+                <ul>
+                  ${previewDoc.versions.map(v => `<li><strong>v${v.ver}</strong> — ${escapeHtml(v.fileName)} (${formatBytes(v.sizeBytes)}) · ${escapeHtml(v.date)}</li>`).join(``)}
+                </ul>
+              </div>
+            </div>
+          ` : ``}
+        `}
+      `;
+    }
+
+    function uvNorm(str) {
+      return String(str ?? ``).toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, ``)
+        .replace(/[\u0623\u0625\u0622]/g, `\u0627`).replace(/\u0649/g, `\u064A`).replace(/\u0629/g, `\u0647`)
+        .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x660));
+    }
+    function archiveFilterDocs(rawQuery) {
+      const q = uvNorm(rawQuery).trim();
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      return appState.documents.filter(d => {
+        const matchFolder = appState.selectedFolderId === `all` || d.folderId === appState.selectedFolderId;
+        if (!matchFolder) return false;
+        if (!tokens.length) return true;
+        const hay = uvNorm(`${d.title} ${d.category} ${d.tags} ${d.refNumber} ${d.fileName} ${d.textContent}`);
+        return tokens.every(tok => hay.includes(tok));
+      });
+    }
+    function archiveResultsHtml(filteredDocs) {
+      return `${filteredDocs.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`لا توجد مستندات مطابقة`, `No Matching Documents`)}</h3>
+                <p>${arEn(`استخدم النموذج أعلاه لرفع ملفاتك الأولى وتصنيفها داخل المجلدات.`, `Use the upload form above to archive your first documents.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`العنوان`, `Title`)}</th>
+                      <th>${arEn(`المرجع`, `Ref #`)}</th>
+                      <th>${arEn(`التصنيف`, `Category`)}</th>
+                      <th>${arEn(`الملف`, `File`)}</th>
+                      <th>${arEn(`الإصدار`, `Version`)}</th>
+                      <th>${arEn(`الإجراءات`, `Actions`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filteredDocs.map(doc => `
+                      <tr>
+                        <td><strong>${escapeHtml(doc.title)}</strong><div style="font-size:var(--label-size);color:var(--on-surface-variant)">${escapeHtml(doc.tags || ``)}</div></td>
+                        <td class="num-cell">${escapeHtml(doc.refNumber || `-`)}</td>
+                        <td><span class="tag">${escapeHtml(doc.category)}</span></td>
+                        <td>${escapeHtml(doc.fileName)} <span class="num-cell">(${formatBytes(doc.sizeBytes)})</span></td>
+                        <td class="num-cell">v${doc.versions.length}</td>
+                        <td class="action-row">
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="previewDoc('${doc.id}')">${arEn(`معاينة`, `Preview`)}</button>
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="downloadDoc('${doc.id}')">${arEn(`تحميل`, `Download`)}</button>
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="startEditDoc('${doc.id}')">${arEn(`تعديل / إصدار`, `Edit / Ver.`)}</button>
+                          <button type="button" class="btn btn-danger btn-sm" onclick="moveDocToTrash('${doc.id}')">${arEn(`حذف`, `Trash`)}</button>
+                        </td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}`;
+    }
+    let uvSearchTimer = null;
+    function uvArchiveSearchInput() {
+      clearTimeout(uvSearchTimer);
+      uvSearchTimer = setTimeout(() => {
+        const el = document.getElementById(`archive-search-input`), box = document.getElementById(`archive-results`);
+        if (!el || !box) return;
+        box.innerHTML = archiveResultsHtml(archiveFilterDocs(el.value));
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      }, 120);
+    }
+
+    function uvMimeFromName(name) {
+      const e = (String(name || ``).match(/\.([A-Za-z0-9]+)$/) || [])[1];
+      return ({ pdf: `application/pdf`, png: `image/png`, jpg: `image/jpeg`, jpeg: `image/jpeg`, webp: `image/webp`, txt: `text/plain`, md: `text/plain`, csv: `text/csv` })[String(e || ``).toLowerCase()] || ``;
+    }
+    function renderPreviewContent(doc) {
+      const blobUrl = sessionBlobs[doc.binaryKey || doc.id];
+      const mime = (doc.mimeType || ``).toLowerCase();
+      if (blobUrl && mime.startsWith(`image/`)) {
+        return `<img src="${blobUrl}" alt="${escapeHtml(doc.title)}" style="max-width:100%;max-height:360px;display:block;" />`;
+      }
+      if (blobUrl && mime === `application/pdf`) {
+        return `<embed src="${blobUrl}" type="application/pdf" width="100%" height="360px" /><p><a href="${blobUrl}" target="_blank" rel="noopener">${arEn(`فتح الملف في نافذة جديدة`, `Open file in new tab`)}</a></p>`;
+      }
+      if (doc.textContent) {
+        return `<pre style="white-space:pre-wrap;margin:0;font-family:var(--font-body);">${escapeHtml(doc.textContent)}</pre>`;
+      }
+      return `<p id="doc-preview-loading">${arEn(`جارٍ تحميل الملف المحفوظ للمعاينة…`, `Loading saved file preview…`)}</p>`;
+    }
+
+    async function hydrateDocumentPreview() {
+      const doc = appState.documents.find(d => d.id === appState.previewDocId);
+      const container = document.getElementById(`doc-preview-container`);
+      const pKey = doc ? (doc.binaryKey || doc.id) : ``;
+      if (!doc || !container || sessionBlobs[pKey]) return;
+      try {
+        const fileBlob = await getBinaryFile(pKey);
+        if (!fileBlob) {
+          container.innerHTML = `<p>${arEn(`تعذر العثور على الملف الأصلي. يمكنك تحميل نسخة احتياطية أو إعادة رفع الملف.`, `Original file not found. Restore a backup or upload the file again.`)}</p>`;
+          return;
+        }
+        const url = URL.createObjectURL(fileBlob);
+        sessionBlobs[pKey] = url;
+        if (appState.previewDocId !== doc.id || !document.getElementById(`doc-preview-container`)) return;
+        const mime = (doc.mimeType || fileBlob.type || uvMimeFromName(doc.fileName)).toLowerCase();
+        if (mime.startsWith(`image/`)) container.innerHTML = `<img src="${url}" alt="${escapeHtml(doc.title)}" style="max-width:100%;max-height:360px;display:block;" />`;
+        else if (mime === `application/pdf`) container.innerHTML = `<embed src="${url}" type="application/pdf" width="100%" height="420px" /><p><a href="${url}" target="_blank" rel="noopener">${arEn(`فتح الملف في نافذة جديدة`, `Open file in new tab`)}</a></p>`;
+        else if (mime.startsWith(`text/`) || /\.(txt|md|csv)$/i.test(doc.fileName || ``)) {
+          const text = await fileBlob.text();
+          container.innerHTML = `<pre style="white-space:pre-wrap;margin:0;font-family:var(--font-body);">${escapeHtml(text)}</pre>`;
+        } else container.innerHTML = `<p>${arEn(`هذا النوع من الملفات لا يدعم المعاينة داخل المتصفح. استخدم زر التحميل لفتحه.`, `This file type cannot be previewed in the browser. Use Download to open it.`)}</p>`;
+      } catch (err) {
+        console.error(`Preview load failed`, err);
+        container.innerHTML = `<p>${arEn(`حدث خطأ أثناء تحميل المعاينة.`, `Could not load preview.`)}</p>`;
+      }
+    }
+
+    /* ================= 3. UNIVERSITY ADMIN ================= */
+    function renderUniversityAdmin() {
+      const sub = appState.subTab.admin || `staff`;
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`الإدارة الجامعية والشؤون الإدارية`, `University Administration`)}</h2>
+            <p class="section-subtitle">${arEn(`إدارة التدريسيين والموظفين، المواد الدراسية، الكتب الواردة والصادرة، الاجتماعات والمحاضر، والتقارير.`, `Manage faculty/staff directory, courses, incoming/outgoing correspondence, meeting minutes, and reports.`)}</p>
+          </div>
+          <div class="subtab-bar">
+            <button type="button" class="subtab-btn ${sub === `staff` ? `is-active` : ``}" onclick="setSubTab('admin','staff')">${arEn(`الكادر (${appState.staff.length})`, `Staff (${appState.staff.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `courses` ? `is-active` : ``}" onclick="setSubTab('admin','courses')">${arEn(`المواد (${appState.courses.length})`, `Courses (${appState.courses.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `letters` ? `is-active` : ``}" onclick="setSubTab('admin','letters')">${arEn(`الصادر والوارد (${appState.correspondence.length})`, `Correspondence (${appState.correspondence.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `meetings` ? `is-active` : ``}" onclick="setSubTab('admin','meetings')">${arEn(`الاجتماعات (${appState.meetings.length})`, `Meetings (${appState.meetings.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `reports` ? `is-active` : ``}" onclick="setSubTab('admin','reports')">${arEn(`التقارير`, `Reports`)}</button>
+          </div>
+        </div>
+
+        ${sub === `staff` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`إضافة حساب تدريسي أو موظف إداري`, `REGISTER FACULTY OR STAFF ACCOUNT`)}</span>
+            <form class="form-grid" onsubmit="handleAddStaff(event)">
+              <div class="field">
+                <label for="st-name">${arEn(`الاسم الكامل واللقب العلمي`, `Full Name & Title`)}</label>
+                <input id="st-name" class="input" required />
+              </div>
+              <div class="field">
+                <label for="st-role">${arEn(`الصفة الوظيفية`, `Role`)}</label>
+                <select id="st-role" class="select">
+                  <option value="professor">${arEn(`تدريسي`, `Faculty Professor`)}</option>
+                  <option value="head">${arEn(`رئيس قسم`, `Department Head`)}</option>
+                  <option value="staff">${arEn(`موظف إداري`, `Admin Staff`)}</option>
+                  <option value="admin">${arEn(`مدير نظام`, `System Admin`)}</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="st-dept">${arEn(`القسم / الكلية`, `Department / Faculty`)}</label>
+                <input id="st-dept" class="input" required />
+              </div>
+              <div class="field">
+                <label for="st-email">${arEn(`البريد الجامعي`, `University Email`)}</label>
+                <input id="st-email" type="email" class="input" required />
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`إضافة الحساب`, `Add Account`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            ${appState.staff.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`سجل الكادر فارغ`, `No Faculty or Staff Registered`)}</h3>
+                <p>${arEn(`أضف أعضاء الهيئة التدريسية والموظفين الإداريين عبر النموذج أعلاه.`, `Add faculty members and administrative staff using the form above.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`الاسم`, `Name`)}</th>
+                      <th>${arEn(`الدور`, `Role`)}</th>
+                      <th>${arEn(`القسم`, `Department`)}</th>
+                      <th>${arEn(`البريد`, `Email`)}</th>
+                      <th>${arEn(`إجراء`, `Action`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appState.staff.map(s => `
+                      <tr>
+                        <td><strong>${escapeHtml(s.name)}</strong></td>
+                        <td><span class="tag tag-navy">${escapeHtml(t(`roles.${s.role}`))}</span></td>
+                        <td>${escapeHtml(s.dept)}</td>
+                        <td class="num-cell">${escapeHtml(s.email)}</td>
+                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removeItem('staff','${s.id}')">${arEn(`حذف`, `Remove`)}</button></td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : sub === `courses` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`إضافة مادة دراسية`, `REGISTER ACADEMIC COURSE`)}</span>
+            <form class="form-grid" onsubmit="handleAddCourse(event)">
+              <div class="field">
+                <label for="crs-code">${arEn(`رمز المادة`, `Course Code`)}</label>
+                <input id="crs-code" class="input" required />
+              </div>
+              <div class="field">
+                <label for="crs-name">${arEn(`اسم المادة الدراسية`, `Course Title`)}</label>
+                <input id="crs-name" class="input" required />
+              </div>
+              <div class="field">
+                <label for="crs-stage">${arEn(`المرحلة / الفصل`, `Stage / Term`)}</label>
+                <input id="crs-stage" class="input" required />
+              </div>
+              <div class="field">
+                <label for="crs-prof">${arEn(`أستاذ المادة`, `Instructor`)}</label>
+                <input id="crs-prof" class="input" />
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`حفظ المادة`, `Add Course`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            ${appState.courses.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`لا توجد مواد دراسية مضافة`, `No Courses Registered`)}</h3>
+                <p>${arEn(`قم بإدخال المواد الدراسية وربطها بالمرحلة والتدريسي.`, `Add courses and assign stages and instructors.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`الرمز`, `Code`)}</th>
+                      <th>${arEn(`المادة`, `Course`)}</th>
+                      <th>${arEn(`المرحلة`, `Stage`)}</th>
+                      <th>${arEn(`التدريسي`, `Instructor`)}</th>
+                      <th>${arEn(`إجراء`, `Action`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appState.courses.map(c => `
+                      <tr>
+                        <td class="num-cell"><strong>${escapeHtml(c.code)}</strong></td>
+                        <td>${escapeHtml(c.name)}</td>
+                        <td>${escapeHtml(c.stage)}</td>
+                        <td>${escapeHtml(c.instructor || `-`)}</td>
+                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removeItem('courses','${c.id}')">${arEn(`حذف`, `Remove`)}</button></td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : sub === `letters` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`تسجيل كتاب رسمي (صادر / وارد)`, `LOG OFFICIAL CORRESPONDENCE`)}</span>
+            <form class="form-grid" onsubmit="handleAddLetter(event)">
+              <div class="field">
+                <label for="let-type">${arEn(`النوع`, `Direction`)}</label>
+                <select id="let-type" class="select">
+                  <option value="incoming">${arEn(`وارد`, `Incoming`)}</option>
+                  <option value="outgoing">${arEn(`صادر`, `Outgoing`)}</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="let-num">${arEn(`رقم الكتاب`, `Reference Number`)}</label>
+                <input id="let-num" class="input" required />
+              </div>
+              <div class="field">
+                <label for="let-date">${arEn(`تاريخ الكتاب`, `Date`)}</label>
+                <input id="let-date" type="date" class="input" required />
+              </div>
+              <div class="field">
+                <label for="let-party">${arEn(`الجهة المرسلة / المستلمة`, `Sender / Recipient`)}</label>
+                <input id="let-party" class="input" required />
+              </div>
+              <div class="field">
+                <label for="let-subject">${arEn(`الموضوع`, `Subject`)}</label>
+                <input id="let-subject" class="input" required />
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`تسجيل الكتاب`, `Log Letter`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            ${appState.correspondence.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`سجل الصادر والوارد فارغ`, `No Correspondence Logged`)}</h3>
+                <p>${arEn(`سجّل الكتب الرسمية الصادرة والواردة مع أرقامها وتواريخها لتتبعها بدقة.`, `Log incoming and outgoing official letters with exact reference numbers and dates.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`النوع`, `Type`)}</th>
+                      <th>${arEn(`الرقم`, `Ref #`)}</th>
+                      <th>${arEn(`التاريخ`, `Date`)}</th>
+                      <th>${arEn(`الجهة`, `Entity`)}</th>
+                      <th>${arEn(`الموضوع`, `Subject`)}</th>
+                      <th>${arEn(`إجراء`, `Action`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appState.correspondence.map(l => `
+                      <tr>
+                        <td><span class="tag ${l.direction === `incoming` ? `tag-ok` : `tag-navy`}">${l.direction === `incoming` ? arEn(`وارد`, `Incoming`) : arEn(`صادر`, `Outgoing`)}</span></td>
+                        <td class="num-cell">${escapeHtml(l.refNumber)}</td>
+                        <td class="num-cell">${escapeHtml(l.date)}</td>
+                        <td>${escapeHtml(l.party)}</td>
+                        <td>${escapeHtml(l.subject)}</td>
+                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removeItem('correspondence','${l.id}')">${arEn(`حذف`, `Remove`)}</button></td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : sub === `meetings` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`توثيق اجتماع ومحضر جلسة`, `LOG MEETING & MINUTES`)}</span>
+            <form class="form-grid" onsubmit="handleAddMeeting(event)">
+              <div class="field">
+                <label for="mtg-title">${arEn(`عنوان الاجتماع / المجلس`, `Meeting Title`)}</label>
+                <input id="mtg-title" class="input" required />
+              </div>
+              <div class="field">
+                <label for="mtg-date">${arEn(`التاريخ`, `Date`)}</label>
+                <input id="mtg-date" type="date" class="input" required />
+              </div>
+              <div class="field">
+                <label for="mtg-attendees">${arEn(`الحضور`, `Attendees`)}</label>
+                <input id="mtg-attendees" class="input" />
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="mtg-decisions">${arEn(`نص المحضر والقرارات`, `Minutes & Decisions`)}</label>
+                <textarea id="mtg-decisions" class="textarea" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`حفظ المحضر`, `Save Minutes`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            ${appState.meetings.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`لا توجد محاضر اجتماعات`, `No Meetings Recorded`)}</h3>
+                <p>${arEn(`أضف محاضر مجالس الكلية والأقسام والقرارات المعتمدة أعلاه.`, `Record department council meetings and decisions above.`)}</p>
+              </div>
+            ` : `
+              <div class="card-grid">
+                ${appState.meetings.map(m => `
+                  <div class="figure-card">
+                    <div class="action-row" style="justify-content:space-between;">
+                      <strong>${escapeHtml(m.title)}</strong>
+                      <span class="num-cell">${escapeHtml(m.date)}</span>
+                    </div>
+                    <div style="font-size:var(--label-size);color:var(--on-surface-variant)">${arEn(`الحضور:`, `Attendees:`)} ${escapeHtml(m.attendees || `-`)}</div>
+                    <p style="margin:0;white-space:pre-wrap;">${escapeHtml(m.decisions)}</p>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removeItem('meetings','${m.id}')">${arEn(`حذف المحضر`, `Delete`)}</button>
+                  </div>
+                `).join(``)}
+              </div>
+            `}
+          </div>
+        ` : `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`تصدير التقارير الإدارية (CSV)`, `ADMINISTRATIVE REPORTS EXPORT`)}</span>
+            <p>${arEn(`استخرج تقارير فورية بالبيانات الفعلية المسجلة في النظام بصيغة CSV متوافقة مع Excel.`, `Generate real-time CSV reports compatible with Excel from your current workspace records.`)}</p>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" onclick="exportCsvReport('archive')">${arEn(`تقرير الأرشيف (${appState.documents.length})`, `Archive Report (${appState.documents.length})`)}</button>
+              <button type="button" class="btn btn-secondary" onclick="exportCsvReport('correspondence')">${arEn(`تقرير الصادر والوارد (${appState.correspondence.length})`, `Correspondence Report (${appState.correspondence.length})`)}</button>
+              <button type="button" class="btn btn-secondary" onclick="exportCsvReport('staff')">${arEn(`تقرير الكادر (${appState.staff.length})`, `Staff Report (${appState.staff.length})`)}</button>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    /* ================= 4. TEACHER TOOLKIT ================= */
+    function renderToolkit() {
+      const sub = appState.subTab.toolkit || `grades`;
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`أدوات التدريسي الأكاديمية`, `Teacher Academic Toolkit`)}</h2>
+            <p class="section-subtitle">${arEn(`إدارة الدرجات، الحضور والغياب، بناء الاختبارات، تحويل الملفات والصور إلى PDF، والملاحظات والتقويم.`, `Manage student grades, attendance, quizzes, convert files/images to PDF, and track academic notes & calendar.`)}</p>
+          </div>
+          <div class="subtab-bar">
+            <button type="button" class="subtab-btn ${sub === `grades` ? `is-active` : ``}" onclick="setSubTab('toolkit','grades')">${arEn(`الدرجات (${appState.grades.length})`, `Grades (${appState.grades.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `attendance` ? `is-active` : ``}" onclick="setSubTab('toolkit','attendance')">${arEn(`الحضور (${appState.attendance.length})`, `Attendance (${appState.attendance.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `quizzes` ? `is-active` : ``}" onclick="setSubTab('toolkit','quizzes')">${arEn(`الاختبارات (${appState.quizzes.length})`, `Quizzes (${appState.quizzes.length})`)}</button>
+            <button type="button" class="subtab-btn ${sub === `pdf` ? `is-active` : ``}" onclick="setSubTab('toolkit','pdf')">${arEn(`تحويل إلى PDF`, `PDF Converter`)}</button>
+            <button type="button" class="subtab-btn ${sub === `notes` ? `is-active` : ``}" onclick="setSubTab('toolkit','notes')">${arEn(`الملاحظات والتقويم`, `Notes & Calendar`)}</button>
+          </div>
+        </div>
+
+        ${sub === `grades` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`إدخال درجة طالب`, `RECORD STUDENT GRADE`)}</span>
+            <form class="form-grid" onsubmit="handleAddGrade(event)">
+              <div class="field">
+                <label for="grd-student">${arEn(`اسم الطالب`, `Student Name`)}</label>
+                <input id="grd-student" class="input" required />
+              </div>
+              <div class="field">
+                <label for="grd-course">${arEn(`المادة`, `Course`)}</label>
+                <input id="grd-course" class="input" required />
+              </div>
+              <div class="field">
+                <label for="grd-mid">${arEn(`السعي (من 40)`, `Midterm /40`)}</label>
+                <input id="grd-mid" type="number" min="0" max="40" step="0.5" class="input" required />
+              </div>
+              <div class="field">
+                <label for="grd-final">${arEn(`النهائي (من 60)`, `Final /60`)}</label>
+                <input id="grd-final" type="number" min="0" max="60" step="0.5" class="input" required />
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`إضافة الدرجة`, `Save Grade`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            ${appState.grades.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`سجل الدرجات فارغ`, `Gradebook Is Empty`)}</h3>
+                <p>${arEn(`أدخل درجات الطلبة أعلاه ليتم احتساب المجموع والتقدير تلقائياً.`, `Enter student scores above for automatic total and status computation.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`الطالب`, `Student`)}</th>
+                      <th>${arEn(`المادة`, `Course`)}</th>
+                      <th>${arEn(`السعي`, `Mid`)}</th>
+                      <th>${arEn(`النهائي`, `Final`)}</th>
+                      <th>${arEn(`المجموع`, `Total`)}</th>
+                      <th>${arEn(`التقدير`, `Result`)}</th>
+                      <th>${arEn(`إجراء`, `Action`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appState.grades.map(g => {
+                      const total = Number(g.mid) + Number(g.final);
+                      const pass = total >= 50;
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(g.student)}</strong></td>
+                          <td>${escapeHtml(g.course)}</td>
+                          <td class="num-cell">${g.mid}</td>
+                          <td class="num-cell">${g.final}</td>
+                          <td class="num-cell"><strong>${total}</strong></td>
+                          <td><span class="tag ${pass ? `tag-ok` : `tag-err`}">${pass ? arEn(`ناجح`, `Pass`) : arEn(`راسب`, `Fail`)}</span></td>
+                          <td><button type="button" class="btn btn-danger btn-sm" onclick="removeItem('grades','${g.id}')">${arEn(`حذف`, `Del`)}</button></td>
+                        </tr>
+                      `;
+                    }).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : sub === `attendance` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`تسجيل الحضور والغياب`, `LOG ATTENDANCE`)}</span>
+            <form class="form-grid" onsubmit="handleAddAttendance(event)">
+              <div class="field">
+                <label for="att-student">${arEn(`اسم الطالب`, `Student Name`)}</label>
+                <input id="att-student" class="input" required />
+              </div>
+              <div class="field">
+                <label for="att-course">${arEn(`المادة`, `Course`)}</label>
+                <input id="att-course" class="input" required />
+              </div>
+              <div class="field">
+                <label for="att-date">${arEn(`التاريخ`, `Date`)}</label>
+                <input id="att-date" type="date" class="input" required />
+              </div>
+              <div class="field">
+                <label for="att-status">${arEn(`الحالة`, `Status`)}</label>
+                <select id="att-status" class="select">
+                  <option value="present">${arEn(`حاضر`, `Present`)}</option>
+                  <option value="absent">${arEn(`غائب`, `Absent`)}</option>
+                  <option value="excused">${arEn(`مجاز`, `Excused`)}</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`تسجيل`, `Record`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            ${appState.attendance.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`سجل الحضور فارغ`, `No Attendance Records`)}</h3>
+                <p>${arEn(`سجّل حضور وغياب الطلبة حسب التاريخ والمادة أعلاه.`, `Log student attendance records by date and course above.`)}</p>
+              </div>
+            ` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${arEn(`الطالب`, `Student`)}</th>
+                      <th>${arEn(`المادة`, `Course`)}</th>
+                      <th>${arEn(`التاريخ`, `Date`)}</th>
+                      <th>${arEn(`الحالة`, `Status`)}</th>
+                      <th>${arEn(`إجراء`, `Action`)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appState.attendance.map(a => `
+                      <tr>
+                        <td><strong>${escapeHtml(a.student)}</strong></td>
+                        <td>${escapeHtml(a.course)}</td>
+                        <td class="num-cell">${escapeHtml(a.date)}</td>
+                        <td><span class="tag ${a.status === `present` ? `tag-ok` : a.status === `absent` ? `tag-err` : ``}">${a.status === `present` ? arEn(`حاضر`, `Present`) : a.status === `absent` ? arEn(`غائب`, `Absent`) : arEn(`مجاز`, `Excused`)}</span></td>
+                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removeItem('attendance','${a.id}')">${arEn(`حذف`, `Del`)}</button></td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : sub === `quizzes` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`إنشاء سؤال اختبار`, `CREATE QUIZ QUESTION`)}</span>
+            <form class="form-grid" onsubmit="handleAddQuiz(event)">
+              <div class="field">
+                <label for="qz-course">${arEn(`المادة`, `Course`)}</label>
+                <input id="qz-course" class="input" required />
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="qz-q">${arEn(`نص السؤال`, `Question Text`)}</label>
+                <input id="qz-q" class="input" required />
+              </div>
+              <div class="field">
+                <label for="qz-a">${arEn(`الخيار أ`, `Option A`)}</label>
+                <input id="qz-a" class="input" required />
+              </div>
+              <div class="field">
+                <label for="qz-b">${arEn(`الخيار ب`, `Option B`)}</label>
+                <input id="qz-b" class="input" required />
+              </div>
+              <div class="field">
+                <label for="qz-c">${arEn(`الخيار ج`, `Option C`)}</label>
+                <input id="qz-c" class="input" required />
+              </div>
+              <div class="field">
+                <label for="qz-ans">${arEn(`الإجابة الصحيحة`, `Correct Answer`)}</label>
+                <select id="qz-ans" class="select">
+                  <option value="A">${arEn(`الخيار أ`, `Option A`)}</option>
+                  <option value="B">${arEn(`الخيار ب`, `Option B`)}</option>
+                  <option value="C">${arEn(`الخيار ج`, `Option C`)}</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`إضافة للاختبار`, `Add Question`)}</button>
+            </form>
+          </div>
+          <div class="figure-card">
+            <div class="action-row" style="justify-content:space-between;">
+              <span class="figure-label">${arEn(`بنك أسئلة الاختبار`, `QUIZ BANK`)}</span>
+              ${appState.quizzes.length > 0 ? `<button type="button" class="btn btn-secondary btn-sm" onclick="exportQuizTxt()">${arEn(`تصدير الاختبار (TXT)`, `Export Quiz (TXT)`)}</button>` : ``}
+            </div>
+            ${appState.quizzes.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`لا توجد أسئلة اختبار بعد`, `No Quiz Questions Yet`)}</h3>
+                <p>${arEn(`أضف أسئلة يدوياً هنا، أو استخدم قسم UniVault AI لتحويل نص المحاضرة إلى أسئلة تلقائياً.`, `Add questions manually here, or use UniVault AI to generate questions from lecture notes.`)}</p>
+              </div>
+            ` : appState.quizzes.map((q, idx) => `
+              <div style="border-bottom:var(--hairline);padding:var(--space-sm) 0;">
+                <div class="action-row" style="justify-content:space-between;">
+                  <strong>${idx + 1}. [${escapeHtml(q.course)}] ${escapeHtml(q.question)}</strong>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="removeItem('quizzes','${q.id}')">${arEn(`حذف`, `Del`)}</button>
+                </div>
+                <div style="color:var(--on-surface-variant);font-size:var(--label-size);">
+                  A: ${escapeHtml(q.optA)} · B: ${escapeHtml(q.optB)} · C: ${escapeHtml(q.optC)} · <strong>${arEn(`الإجابة:`, `Answer:`)} ${escapeHtml(q.correct)}</strong>
+                </div>
+              </div>
+            `).join(``)}
+          </div>
+        ` : sub === `pdf` ? `
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`تحويل النصوص والصور والملفات إلى PDF قابل للطباعة`, `CONVERT TEXT & IMAGES TO PRINTABLE PDF`)}</span>
+            <form class="form-grid" onsubmit="handleAddPdfItem(event)">
+              <div class="field">
+                <label for="pdf-title">${arEn(`عنوان المستند`, `PDF Document Title`)}</label>
+                <input id="pdf-title" class="input" required />
+              </div>
+              <div class="field">
+                <label for="pdf-file">${arEn(`إرفاق صورة أو ملف نصي (اختياري)`, `Attach Image or Text File (Optional)`)}</label>
+                <input id="pdf-file" type="file" class="input" accept="image/*,.txt,.md,.csv" />
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="pdf-text">${arEn(`محتوى نصي لإدراجه في ملف PDF`, `Text Content to Include in PDF`)}</label>
+                <textarea id="pdf-text" class="textarea" rows="4"></textarea>
+              </div>
+              <div class="action-row">
+                <button type="submit" class="btn btn-primary">${arEn(`إضافة إلى قائمة التصدير`, `Add to PDF Queue`)}</button>
+                <button type="button" class="btn btn-secondary" onclick="generateRealPdfDownload()">${arEn(`توليد وتحميل ملف PDF الآن`, `Generate & Download PDF`)}</button>
+              </div>
+            </form>
+            ${appState.pdfItems.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`قائمة التحويل فارغة`, `PDF Conversion Queue Empty`)}</h3>
+                <p>${arEn(`أضف نصوصاً أو صوراً ثم اضغط توليد ملف PDF لإنشاء مستند PDF فعلي وتحميله مباشرة.`, `Add text or image items above, then generate a real downloadable PDF file.`)}</p>
+              </div>
+            ` : `
+              <ul>
+                ${appState.pdfItems.map(p => `<li><strong>${escapeHtml(p.title)}</strong> — ${p.hasImage ? arEn(`صورة مرفقة`, `Image attached`) : arEn(`نص`, `Text`)} <button type="button" class="btn btn-danger btn-sm" onclick="removePdfItem('${p.id}')">${arEn(`إزالة`, `Remove`)}</button></li>`).join(``)}
+              </ul>
+            `}
+          </div>
+        ` : `
+          <div class="two-col-grid">
+            <div class="figure-card">
+              <span class="figure-label">${arEn(`ملاحظات التدريسي`, `FACULTY NOTES`)}</span>
+              <form class="form-grid" onsubmit="handleAddNote(event)">
+                <div class="field">
+                  <label for="note-title">${arEn(`عنوان الملاحظة`, `Note Title`)}</label>
+                  <input id="note-title" class="input" required />
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="note-body">${arEn(`المحتوى`, `Content`)}</label>
+                  <textarea id="note-body" class="textarea" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">${arEn(`حفظ الملاحظة`, `Save Note`)}</button>
+              </form>
+              ${appState.notes.length === 0 ? `
+                <p class="section-subtitle">${arEn(`لا توجد ملاحظات محفوظة بعد.`, `No saved notes yet.`)}</p>
+              ` : appState.notes.map(n => `
+                <div style="border-top:var(--hairline);padding-top:var(--space-sm);">
+                  <div class="action-row" style="justify-content:space-between;">
+                    <strong>${escapeHtml(n.title)}</strong>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removeItem('notes','${n.id}')">${arEn(`حذف`, `Del`)}</button>
+                  </div>
+                  <p style="margin:var(--space-xs) 0;white-space:pre-wrap;">${escapeHtml(n.body)}</p>
+                </div>
+              `).join(``)}
+            </div>
+
+            <div class="figure-card">
+              <span class="figure-label">${arEn(`التقويم الأكاديمي والمواعيد`, `ACADEMIC CALENDAR`)}</span>
+              <form class="form-grid" onsubmit="handleAddCalEvent(event)">
+                <div class="field">
+                  <label for="cal-title">${arEn(`الحدث / المحاضرة / الامتحان`, `Event Title`)}</label>
+                  <input id="cal-title" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="cal-date">${arEn(`التاريخ`, `Date`)}</label>
+                  <input id="cal-date" type="date" class="input" required />
+                </div>
+                <button type="submit" class="btn btn-primary">${arEn(`إضافة للتقويم`, `Add Event`)}</button>
+              </form>
+              ${renderCalendarGrid()}
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    function renderCalendarGrid() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDay = new Date(year, month, 1).getDay();
+      const dayNames = appState.lang === `ar`
+        ? [`أحد`, `إثنين`, `ثلاثاء`, `أربعاء`, `خميس`, `جمعة`, `سبت`]
+        : [`Sun`, `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`];
+
+      let cells = dayNames.map(d => `<div class="cal-head">${d}</div>`).join(``);
+      for (let i = 0; i < firstDay; i++) cells += `<div class="cal-cell"></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(month + 1).padStart(2, `0`);
+        const dd = String(day).padStart(2, `0`);
+        const iso = `${year}-${mm}-${dd}`;
+        const evs = appState.calendarEvents.filter(e => e.date === iso);
+        cells += `
+          <div class="cal-cell">
+            <span class="num-cell">${day}</span>
+            ${evs.map(e => `<span class="cal-dot" title="${escapeHtml(e.title)}">${escapeHtml(e.title)}</span>`).join(``)}
+          </div>
+        `;
+      }
+      return `<div class="cal-grid">${cells}</div>`;
+    }
+
+    /* ================= 5. UNIVAULT AI ================= */
+    function renderAI() {
+      const ai = appState.aiState;
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`أدوات تحليل النصوص والبحث المحلي`, `Local Text Analysis & Search`)}</h2>
+            <p class="section-subtitle">${arEn(`أدوات محلية مبسطة تعتمد على قواعد نصية لا على نموذج ذكاء اصطناعي متصل. راجع النتائج قبل اعتمادها.`, `Lightweight local text heuristics, not a connected AI model. Review all generated results before relying on them.`)}</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`تحليل المستندات والمحاضرات`, `DOCUMENT & LECTURE ANALYZER`)}</span>
+            <div class="field">
+              <label for="ai-doc-picker">${arEn(`أو استورد نصاً من مستند مؤرشف لديك:`, `Or load text from your archived documents:`)}</label>
+              <select id="ai-doc-picker" class="select" onchange="loadDocIntoAi(this.value)">
+                <option value="">${arEn(`-- اختر مستنداً --`, `-- Select Archived Document --`)}</option>
+                ${appState.documents.filter(d => d.textContent).map(d => `<option value="${d.id}">${escapeHtml(d.title)}</option>`).join(``)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="ai-source-text">${arEn(`ألصق نص المحاضرة أو الكتاب الرسمي هنا`, `Paste Lecture or Official Document Text Here`)}</label>
+              <textarea id="ai-source-text" class="textarea" rows="6" oninput="updateAiSource(this.value)">${escapeHtml(ai.sourceText)}</textarea>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" onclick="runAiSummarize()">${arEn(`تلخيص ذكي`, `Summarize`)}</button>
+              <button type="button" class="btn btn-secondary" onclick="runAiEntities()">${arEn(`استخراج التواريخ والأسماء`, `Extract Entities`)}</button>
+              <button type="button" class="btn btn-secondary" onclick="runAiGenerateQuiz()">${arEn(`توليد أسئلة اختبار`, `Generate Quiz`)}</button>
+            </div>
+
+            ${ai.lastSummary ? `
+              <div class="preview-box">
+                <strong>${arEn(`الملخص التنفيذي:`, `Executive Summary:`)}</strong>
+                <p style="margin:var(--space-xs) 0 0;">${escapeHtml(ai.lastSummary)}</p>
+              </div>
+            ` : ``}
+
+            ${ai.lastEntities ? `
+              <div class="preview-box">
+                <strong>${arEn(`الكيانات المستخرجة:`, `Extracted Entities:`)}</strong>
+                <div>${arEn(`التواريخ:`, `Dates:`)} ${ai.lastEntities.dates.length ? ai.lastEntities.dates.map(x => `<span class="tag">${escapeHtml(x)}</span>`).join(` `) : arEn(`لا يوجد`, `None`)}</div>
+                <div style="margin-top:var(--space-xs);">${arEn(`الأرقام المرجعية / الأعداد:`, `Ref Numbers / Figures:`)} ${ai.lastEntities.numbers.length ? ai.lastEntities.numbers.map(x => `<span class="tag tag-navy">${escapeHtml(x)}</span>`).join(` `) : arEn(`لا يوجد`, `None`)}</div>
+                <div style="margin-top:var(--space-xs);">${arEn(`الأسماء / الجهات المحتملة:`, `Detected Names / Entities:`)} ${ai.lastEntities.names.length ? ai.lastEntities.names.map(x => `<span class="tag tag-ok">${escapeHtml(x)}</span>`).join(` `) : arEn(`لا يوجد`, `None`)}</div>
+              </div>
+            ` : ``}
+
+            ${ai.lastQuiz && ai.lastQuiz.length > 0 ? `
+              <div class="preview-box">
+                <div class="action-row" style="justify-content:space-between;">
+                  <strong>${arEn(`الأسئلة المولّدة (${ai.lastQuiz.length}):`, `Generated Questions (${ai.lastQuiz.length}):`)}</strong>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="saveAiQuizToBank()">${arEn(`حفظ في بنك الاختبارات`, `Save to Quiz Bank`)}</button>
+                </div>
+                ${ai.lastQuiz.map((q, i) => `
+                  <div style="margin-top:var(--space-sm);border-top:var(--hairline);padding-top:var(--space-xs);">
+                    <div><strong>${i + 1}. ${escapeHtml(q.question)}</strong></div>
+                    <div style="font-size:var(--label-size);color:var(--on-surface-variant);">A: ${escapeHtml(q.optA)} · B: ${escapeHtml(q.optB)} · C: ${escapeHtml(q.optC)}</div>
+                  </div>
+                `).join(``)}
+              </div>
+            ` : ``}
+          </div>
+
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`البحث بالكلمات المفتاحية عبر النظام`, `KEYWORD SEARCH`)}</span>
+            <form class="form-grid" onsubmit="runSmartSearch(event)">
+              <div class="field">
+                <label for="ai-nl-query">${arEn(`اطرح سؤالاً أو اكتب كلمات مفتاحية للبحث في كل الأقسام`, `Ask or search across archive, letters, meetings & notes`)}</label>
+                <input id="ai-nl-query" class="input" value="${escapeHtml(ai.query)}" required />
+              </div>
+              <button type="submit" class="btn btn-primary">${arEn(`بحث ذكي`, `Smart Search`)}</button>
+            </form>
+            ${ai.lastSearchResults === null ? `
+              <div class="empty-state">
+                <h3>${arEn(`جاهز للبحث في بياناتك`, `Ready to Search Your Data`)}</h3>
+                <p>${arEn(`يطابق كلمات البحث مع بيانات المستندات والكتب الرسمية والمحاضر والملاحظات المحفوظة محلياً.`, `Matches keywords against locally stored documents, letters, meeting minutes, and notes.`)}</p>
+              </div>
+            ` : ai.lastSearchResults.length === 0 ? `
+              <div class="empty-state">
+                <h3>${arEn(`لم يتم العثور على نتائج مطابقة`, `No Matching Records Found`)}</h3>
+                <p>${arEn(`جرّب كلمات بحث أخرى أو أضف مستندات وسجلات أولاً.`, `Try different keywords or add records first.`)}</p>
+              </div>
+            ` : `
+              <div class="preview-box">
+                <strong>${arEn(`نتائج البحث (${ai.lastSearchResults.length}):`, `Search Results (${ai.lastSearchResults.length}):`)}</strong>
+                ${ai.lastSearchResults.map(r => `
+                  <div style="border-top:var(--hairline);padding:var(--space-xs) 0;">
+                    <span class="tag tag-navy">${escapeHtml(r.type)}</span>
+                    <strong>${escapeHtml(r.title)}</strong>
+                    <div style="font-size:var(--label-size);color:var(--on-surface-variant);">${escapeHtml(r.snippet)}</div>
+                  </div>
+                `).join(``)}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================= 6. RBAC ================= */
+    function renderRBAC() {
+      const roles = [`admin`, `head`, `professor`, `staff`];
+      const modules = [`dashboard`, `archive`, `admin`, `toolkit`, `ai`, `rbac`, `security`, `subscriptions`];
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`إدارة الصلاحيات والتحكم بالوصول (RBAC)`, `Role-Based Access Control (RBAC)`)}</h2>
+            <p class="section-subtitle">${arEn(`خصص صلاحيات كل دور وظيفي في الجامعة. يتم تقييد القائمة الجانبية والعمليات فوراً بناءً على هذه المصفوفة.`, `Configure module permissions for each university role. Navigation and actions are enforced live.`)}</p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetRbacDefaults()">${arEn(`استعادة الافتراضي`, `Reset Matrix`)}</button>
+        </div>
+
+        <div class="figure-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${arEn(`القسم / الوحدة`, `Module`)}</th>
+                  ${roles.map(r => `<th>${escapeHtml(t(`roles.${r}`))}</th>`).join(``)}
+                </tr>
+              </thead>
+              <tbody>
+                ${modules.map(mod => `
+                  <tr>
+                    <td><strong>${escapeHtml(t(`nav.${mod}`))}</strong></td>
+                    ${roles.map(r => {
+                      const checked = (appState.rbacMatrix[r] || []).includes(mod);
+                      const locked = r === `admin` && mod === `rbac`;
+                      return `
+                        <td>
+                          <input type="checkbox"
+                            aria-label="${escapeHtml(t(`roles.${r}`) + ` - ` + t(`nav.${mod}`))}"
+                            ${checked ? `checked` : ``}
+                            ${locked ? `disabled` : ``}
+                            onchange="toggleRbac('${r}','${mod}',this.checked)" />
+                        </td>
+                      `;
+                    }).join(``)}
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================= 7. SECURITY & AUDIT LOG ================= */
+    function renderSecurity() {
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`الأمان، سجل النشاطات والنسخ الاحتياطي`, `Security, Audit Log & Backups`)}</h2>
+            <p class="section-subtitle">${arEn(`مراقبة كافة حركات الرفع والتعديل والحذف، تصدير واستيراد النسخ الاحتياطية، أو تصفير النظام.`, `Audit all uploads, edits, deletions, export/import full JSON backups, or reset to clean state.`)}</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`النسخ الاحتياطي والاستعادة`, `BACKUP & RESTORE`)}</span>
+            <p>${arEn(`قم بتنزيل نسخة كاملة من بياناتك أو استيراد نسخة سابقة بصيغة JSON.`, `Download a complete JSON snapshot of your workspace or restore from a saved backup.`)}</p>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" onclick="exportFullBackup()">${arEn(`تنزيل نسخة احتياطية (JSON)`, `Download Backup (JSON)`)}</button>
+            </div>
+            <div class="field" style="margin-top:var(--space-sm);">
+              <label for="backup-import-file">${arEn(`استعادة من ملف JSON`, `Restore from JSON Backup`)}</label>
+              <input id="backup-import-file" type="file" class="input" accept=".json" onchange="importFullBackup(event)" />
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <span class="figure-label">${arEn(`تصفير النظام (Clean State Reset)`, `SYSTEM RESET`)}</span>
+            <p>${arEn(`مسح كافة البيانات المسجلة وإرجاع التطبيق إلى حالته النظيفة الأولى (0 بيانات).`, `Erase all recorded data and return the workspace to its initial zero-record clean state.`)}</p>
+            <button type="button" class="btn btn-danger" onclick="resetAllData(this)">${arEn(`إعادة ضبط المصنع (حذف الكل)`, `Reset All Data to Clean State`)}</button>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">${arEn(`سجل العمليات والتدقيق (${appState.auditLogs.length})`, `AUDIT LOG (${appState.auditLogs.length})`)}</span>
+          ${appState.auditLogs.length === 0 ? `
+            <div class="empty-state">
+              <h3>${arEn(`السجل فارغ حالياً`, `Audit Log Is Empty`)}</h3>
+              <p>${arEn(`ستظهر هنا كافة الأحداث الأمنية والتشغيلية فور تنفيذ أي إجراء في النظام.`, `Security and operational events will be logged here as you work.`)}</p>
+            </div>
+          ` : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${arEn(`التاريخ والوقت`, `Timestamp`)}</th>
+                    <th>${arEn(`الدور`, `Role`)}</th>
+                    <th>${arEn(`العملية`, `Action`)}</th>
+                    <th>${arEn(`الهدف`, `Target`)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${appState.auditLogs.map(l => `
+                    <tr>
+                      <td class="num-cell">${escapeHtml(l.time)}</td>
+                      <td><span class="tag tag-navy">${escapeHtml(t(`roles.${l.role}`))}</span></td>
+                      <td>${escapeHtml(arEn(l.actionAr, l.actionEn))}</td>
+                      <td>${escapeHtml(l.target)}</td>
+                    </tr>
+                  `).join(``)}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ================= 8. SAAS SUBSCRIPTIONS ================= */
+    function renderSubscriptions() {
+      const usedBytes = getTotalStorageBytes();
+      const activePlan = PLANS[appState.selectedPlan] || PLANS.free;
+      return `
+        <div class="section-head">
+          <div>
+            <h2>${arEn(`خطط الاشتراك وإدارة الموارد (SaaS)`, `SaaS Subscription Plans & Quotas`)}</h2>
+            <p class="section-subtitle">${arEn(`استعرض الخطط وحدّث سعة التخزين والحد الأقصى للمستخدمين فوراً على لوحة التحكم.`, `Preview and switch institutional tiers to dynamically update storage quotas and user limits.`)}</p>
+          </div>
+          <span class="tag tag-navy">${arEn(`الخطة الحالية:`, `Active Plan:`)} ${escapeHtml(arEn(activePlan.arName, activePlan.enName))}</span>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">${arEn(`الاستهلاك الفعلي للموارد`, `CURRENT RESOURCE USAGE`)}</span>
+          <div class="kpi-grid">
+            <div>
+              <strong>${arEn(`المساحة المستخدمة:`, `Storage Used:`)}</strong>
+              <span class="num-cell">${formatBytes(usedBytes)} / ${activePlan.storageMB >= 1024 ? (activePlan.storageMB/1024) + ` GB` : activePlan.storageMB + ` MB`}</span>
+            </div>
+            <div>
+              <strong>${arEn(`المستخدمون المسجلون:`, `Registered Users:`)}</strong>
+              <span class="num-cell">${appState.staff.length} / ${activePlan.maxUsers === 9999 ? arEn(`غير محدود`, `Unlimited`) : activePlan.maxUsers}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          ${Object.values(PLANS).map(p => {
+            const isCurrent = p.id === appState.selectedPlan;
+            const feats = appState.lang === `ar` ? p.featuresAr : p.featuresEn;
+            return `
+              <div class="figure-card">
+                <div class="action-row" style="justify-content:space-between;">
+                  <span class="figure-label">${escapeHtml(arEn(p.arName, p.enName))}</span>
+                  ${isCurrent ? `<span class="tag tag-ok">${arEn(`مفعّلة`, `Active`)}</span>` : ``}
+                </div>
+                <div class="figure-value" style="font-size:var(--headline-size);">${escapeHtml(arEn(p.priceAr, p.priceEn))}</div>
+                <ul>
+                  ${feats.map(f => `<li>${escapeHtml(f)}</li>`).join(``)}
+                </ul>
+                <button type="button" class="btn ${isCurrent ? `btn-secondary` : `btn-primary`}" ${isCurrent ? `disabled` : ``} onclick="selectPlan('${p.id}')">
+                  ${isCurrent ? arEn(`الخطة الحالية`, `Current Plan`) : arEn(`تفعيل هذه الخطة`, `Activate Plan`)}
+                </button>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* ================= INTERACTIVE HANDLERS ================= */
+    function handleCreateFolder(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById(`folder-name`);
+      const parentEl = document.getElementById(`folder-parent`);
+      if (!nameEl || !nameEl.value.trim()) return;
+      const name = nameEl.value.trim();
+      const parentId = parentEl ? parentEl.value : ``;
+      appState.folders.push({ id: genId(`fld`), name, parentId });
+      logAudit(`إنشاء مجلد جديد`, `Created folder`, name);
+      showBanner(arEn(`تم إنشاء المجلد: ${name}`, `Folder created: ${name}`), `ok`);
+      saveAndRender();
+    }
+
+    function selectFolder(folderId) {
+      appState.selectedFolderId = folderId;
+      saveAndRender();
+    }
+
+    function deleteFolder(folderId, btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = arEn(`تأكيد؟`, `Confirm?`);
+        return;
+      }
+      const f = appState.folders.find(x => x.id === folderId);
+      appState.folders = appState.folders.filter(x => x.id !== folderId);
+      appState.documents.forEach(d => { if (d.folderId === folderId) d.folderId = `all`; });
+      appState.folders.forEach(child => { if (child.parentId === folderId) child.parentId = ``; });
+      if (appState.selectedFolderId === folderId) appState.selectedFolderId = `all`;
+      logAudit(`حذف مجلد`, `Deleted folder`, f ? f.name : folderId);
+      saveAndRender();
+    }
+
+    let uvUploading = false;
+    function uvValidateFile(file) {
+      if (!file) return arEn(`اختر ملفاً أولاً.`, `Select a file first.`);
+      if (!UV_ALLOWED_EXT.test(file.name || ``)) return arEn(`نوع الملف غير مسموح. المسموح: PDF، Word، Excel، CSV، نص، صور.`, `File type not allowed. Allowed: PDF, Word, Excel, CSV, text, images.`);
+      if (file.size === 0) return arEn(`الملف فارغ.`, `The file is empty.`);
+      if (file.size > UV_MAX_FILE_BYTES) return arEn(`حجم الملف يتجاوز الحد المسموح (50 ميغابايت).`, `File exceeds the 50 MB limit.`);
+      return null;
+    }
+    function uvSetBusyBtn(btn, on, label) {
+      if (!btn) return;
+      btn.disabled = on;
+      if (on) { btn.dataset.label = btn.textContent; btn.textContent = label; }
+      else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+    }
+
+    async function handleUploadDoc(e) {
+      e.preventDefault();
+      if (uvUploading) return;
+      const titleEl = document.getElementById(`doc-title`);
+      const refEl = document.getElementById(`doc-ref`);
+      const catEl = document.getElementById(`doc-category`);
+      const fldEl = document.getElementById(`doc-folder`);
+      const tagEl = document.getElementById(`doc-tags`);
+      const fileEl = document.getElementById(`doc-file`);
+      const notesEl = document.getElementById(`doc-notes`);
+      const file = fileEl && fileEl.files ? fileEl.files[0] : null;
+      if (!titleEl) return;
+      if (!titleEl.value.trim()) { showBanner(arEn(`اكتب عنوان الوثيقة أولاً.`, `Enter a document title first.`), `err`); return; }
+      const fileErr = uvValidateFile(file);
+      if (fileErr) { showBanner(fileErr, `err`); return; }
+      const plan = PLANS[appState.selectedPlan] || PLANS.free;
+      if (getTotalStorageBytes() + file.size > plan.storageMB * 1024 * 1024) {
+        showBanner(arEn(`تجاوزت حد المساحة المسموح لخطتك الحالية. قم بترقية الاشتراك.`, `Storage quota exceeded for your current plan. Please upgrade.`), `err`);
+        return;
+      }
+      const submitBtn = e.submitter || (e.target && e.target.querySelector && e.target.querySelector(`button[type="submit"]`));
+      uvUploading = true; uvSetBusyBtn(submitBtn, true, arEn(`جارٍ الرفع…`, `Uploading…`));
+      const id = genId(`doc`);
+      try {
+        const manualNotes = notesEl ? notesEl.value.trim() : ``;
+        const isTextLike = (file.type || ``).startsWith(`text/`) || /\.(txt|md|csv)$/i.test(file.name);
+        let extractedText = manualNotes;
+        if (isTextLike && file.size < 250000) {
+          try { const txt = await file.text(); extractedText = manualNotes ? `${manualNotes}\n\n${txt}` : txt; } catch (_) {}
+        }
+        await saveBinaryFile(id, file);
+        sessionBlobs[id] = URL.createObjectURL(file);
+        const doc = {
+          id,
+          title: titleEl.value.trim(),
+          refNumber: refEl ? refEl.value.trim() : ``,
+          category: catEl ? catEl.value : ``,
+          folderId: fldEl ? fldEl.value : `all`,
+          tags: tagEl ? tagEl.value.trim() : ``,
+          fileName: file.name,
+          mimeType: file.type || uvMimeFromName(file.name),
+          sizeBytes: file.size,
+          textContent: extractedText,
+          createdAt: nowISO(),
+          binaryKey: id,
+          versions: [{ ver: 1, binaryKey: id, fileName: file.name, sizeBytes: file.size, date: nowISO() }]
+        };
+        appState.documents.unshift(doc);
+        logAudit(`رفع وأرشفة مستند`, `Uploaded document`, doc.title);
+        showBanner(arEn(`تمت أرشفة الوثيقة بنجاح: ${doc.title}`, `Archived document: ${doc.title}`), `ok`);
+        saveAndRender();
+      } catch (err) {
+        console.error(`Upload failed`, err);
+        showBanner(arEn(`تعذر رفع الملف: ${err.message || err}. لم تتم إضافة الوثيقة.`, `Upload failed: ${err.message || err}. The document was not added.`), `err`);
+      } finally { uvUploading = false; uvSetBusyBtn(submitBtn, false); }
+    }
+
+    function previewDoc(id) {
+      appState.previewDocId = id;
+      saveAndRender();
+    }
+
+    function closePreviewDoc() {
+      appState.previewDocId = null;
+      saveAndRender();
+    }
+
+    async function downloadDoc(id) {
+      const doc = appState.documents.find(d => d.id === id);
+      if (!doc) return;
+      const key = doc.binaryKey || id;
+      try {
+        const storedFile = await getBinaryFile(key);
+        if (storedFile) { await uvDeliverBlob(storedFile, doc.fileName || `file`); return; }
+      } catch (err) {
+        console.warn(`Binary file retrieval failed`, err);
+        showBanner(arEn(`تعذر تنزيل الملف: ${err.message || err}`, `Download failed: ${err.message || err}`), `err`);
+        return;
+      }
+      if (doc.textContent) { downloadContent(doc.textContent, `${doc.title}.txt`, `text/plain;charset=utf-8`); return; }
+      showBanner(arEn(`تعذر العثور على الملف الأصلي. يمكنك إعادة رفعه من خيار تعديل الوثيقة.`, `Original file is unavailable. Upload it again using Edit Document.`), `err`);
+    }
+
+    function startEditDoc(id) {
+      appState.editingDocId = id;
+      saveAndRender();
+    }
+
+    function cancelEditDoc() {
+      appState.editingDocId = null;
+      saveAndRender();
+    }
+
+    async function handleUpdateDoc(e, id) {
+      e.preventDefault();
+      if (uvUploading) return;
+      const btn = e.submitter || (e.target && e.target.querySelector && e.target.querySelector(`button[type="submit"]`));
+      uvUploading = true; uvSetBusyBtn(btn, true, arEn(`جارٍ الحفظ…`, `Saving…`));
+      try { await handleUpdateDocInner(e, id); }
+      catch (err) { console.error(err); showBanner(arEn(`تعذر حفظ التعديلات: ${err.message || err}`, `Could not save changes: ${err.message || err}`), `err`); }
+      finally { uvUploading = false; uvSetBusyBtn(btn, false); }
+    }
+
+    async function handleUpdateDocInner(e, id) {
+      e.preventDefault();
+      const doc = appState.documents.find(d => d.id === id);
+      if (!doc) return;
+      const tEl = document.getElementById(`edit-doc-title`);
+      const rEl = document.getElementById(`edit-doc-ref`);
+      const gEl = document.getElementById(`edit-doc-tags`);
+      const fEl = document.getElementById(`edit-doc-file`);
+      const newTitle = tEl ? tEl.value.trim() : doc.title;
+      if (!newTitle) {
+        showBanner(arEn(`عنوان الوثيقة مطلوب.`, `Document title is required.`), `err`);
+        return;
+      }
+      const newFile = fEl && fEl.files ? fEl.files[0] : null;
+      if (newFile) {
+        const fileErr = uvValidateFile(newFile);
+        if (fileErr) { showBanner(fileErr, `err`); return; }
+        const plan = PLANS[appState.selectedPlan] || PLANS.free;
+        if (getTotalStorageBytes() + newFile.size > plan.storageMB * 1024 * 1024) {
+          showBanner(arEn(`الملف الجديد يتجاوز مساحة الخطة الحالية.`, `The replacement file exceeds the current plan quota.`), `err`);
+          return;
+        }
+        const nextVersion = (Array.isArray(doc.versions) ? doc.versions.length : 0) + 1;
+        const nextBinaryKey = `${id}_v${nextVersion}`;
+        try {
+          await saveBinaryFile(nextBinaryKey, newFile);
+        } catch (err) {
+          console.error(`Replacement file persistence failed`, err);
+          showBanner(arEn(`تعذر حفظ الملف الجديد؛ لم يتم تغيير الوثيقة.`, `Could not store the replacement file; the document was not changed.`), `err`);
+          return;
+        }
+        sessionBlobs[nextBinaryKey] = URL.createObjectURL(newFile);
+        doc.fileName = newFile.name;
+        doc.mimeType = newFile.type || uvMimeFromName(newFile.name);
+        doc.sizeBytes = newFile.size;
+        doc.binaryKey = nextBinaryKey;
+        doc.versions.push({ ver: nextVersion, binaryKey: nextBinaryKey, fileName: newFile.name, sizeBytes: newFile.size, date: nowISO() });
+      }
+      doc.title = newTitle;
+      if (rEl) doc.refNumber = rEl.value.trim();
+      if (gEl) doc.tags = gEl.value.trim();
+      appState.editingDocId = null;
+      logAudit(`تعديل بيانات / رفع إصدار`, `Updated document / version`, doc.title);
+      showBanner(arEn(`تم تحديث الوثيقة: ${doc.title}`, `Updated document: ${doc.title}`), `ok`);
+      saveAndRender();
+    }
+
+    function moveDocToTrash(id) {
+      const idx = appState.documents.findIndex(d => d.id === id);
+      if (idx === -1) return;
+      const [doc] = appState.documents.splice(idx, 1);
+      doc.deletedAt = nowISO();
+      appState.trash.unshift(doc);
+      if (appState.previewDocId === id) appState.previewDocId = null;
+      if (appState.editingDocId === id) appState.editingDocId = null;
+      logAudit(`نقل إلى سلة المحذوفات`, `Moved to recycle bin`, doc.title);
+      saveAndRender();
+    }
+
+    function restoreDoc(id) {
+      const idx = appState.trash.findIndex(d => d.id === id);
+      if (idx === -1) return;
+      const plan = PLANS[appState.selectedPlan] || PLANS.free;
+      if (getTotalStorageBytes() > plan.storageMB * 1024 * 1024) {
+        showBanner(arEn(`لا يمكن الاستعادة لأن مساحة الخطة ممتلئة. غيّر الخطة أو احذف ملفات أخرى أولاً.`, `Cannot restore because the current storage quota is exceeded. Change plan or remove other files first.`), `err`);
+        return;
+      }
+      const [doc] = appState.trash.splice(idx, 1);
+      delete doc.deletedAt;
+      appState.documents.unshift(doc);
+      logAudit(`استعادة من المحذوفات`, `Restored from recycle bin`, doc.title);
+      saveAndRender();
+    }
+
+    async function permanentDeleteDoc(id, btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = arEn(`تأكيد الحذف؟`, `Confirm Purge?`);
+        return;
+      }
+      const doc = appState.trash.find(d => d.id === id);
+      if(!doc)return;
+      const versions = Array.isArray(doc.versions) ? doc.versions : [];
+      const keys = new Set([id, ...versions.map(v => v.binaryKey).filter(Boolean), ...(doc.binaryKey ? [doc.binaryKey] : [])]);
+      btn.disabled=true;
+      try{
+        await Promise.all([...keys].map(key=>deleteBinaryFile(key)));
+        appState.trash = appState.trash.filter(d => d.id !== id);
+        keys.forEach(k => { if (sessionBlobs[k]) { URL.revokeObjectURL(sessionBlobs[k]); delete sessionBlobs[k]; } });
+        logAudit(`حذف نهائي من النظام`, `Permanently purged document`, doc.title);
+        showBanner(arEn(`تم حذف الوثيقة وملفاتها من الجهاز والسحابة.`, `Document and files deleted from device and cloud.`), `ok`);
+        saveAndRender();
+      }catch(err){
+        btn.disabled=false;
+        showBanner("لم يكتمل الحذف؛ بقيت الوثيقة في السلة لحماية بياناتك. "+(err.message||""),"err");
+      }
+    }
+
+    function handleAddStaff(e) {
+      e.preventDefault();
+      const plan = PLANS[appState.selectedPlan] || PLANS.free;
+      if (appState.staff.length >= plan.maxUsers) {
+        showBanner(arEn(`بلغت الحد الأقصى للمستخدمين في خطتك (${plan.maxUsers}). قم بالترقية لإضافة المزيد.`, `User cap reached (${plan.maxUsers}) for your current plan.`), `err`);
+        return;
+      }
+      const name = document.getElementById(`st-name`).value.trim();
+      const role = document.getElementById(`st-role`).value;
+      const dept = document.getElementById(`st-dept`).value.trim();
+      const email = document.getElementById(`st-email`).value.trim();
+      appState.staff.unshift({ id: genId(`st`), name, role, dept, email });
+      logAudit(`إضافة حساب كادر`, `Registered staff account`, name);
+      saveAndRender();
+    }
+
+    function handleAddCourse(e) {
+      e.preventDefault();
+      const code = document.getElementById(`crs-code`).value.trim();
+      const name = document.getElementById(`crs-name`).value.trim();
+      const stage = document.getElementById(`crs-stage`).value.trim();
+      const instructor = document.getElementById(`crs-prof`).value.trim();
+      appState.courses.unshift({ id: genId(`crs`), code, name, stage, instructor });
+      logAudit(`إضافة مادة دراسية`, `Added course`, `${code} - ${name}`);
+      saveAndRender();
+    }
+
+    function handleAddLetter(e) {
+      e.preventDefault();
+      const direction = document.getElementById(`let-type`).value;
+      const refNumber = document.getElementById(`let-num`).value.trim();
+      const date = document.getElementById(`let-date`).value;
+      const party = document.getElementById(`let-party`).value.trim();
+      const subject = document.getElementById(`let-subject`).value.trim();
+      appState.correspondence.unshift({ id: genId(`let`), direction, refNumber, date, party, subject });
+      logAudit(`تسجيل كتاب رسمي`, `Logged correspondence`, `${refNumber}: ${subject}`);
+      saveAndRender();
+    }
+
+    function handleAddMeeting(e) {
+      e.preventDefault();
+      const title = document.getElementById(`mtg-title`).value.trim();
+      const date = document.getElementById(`mtg-date`).value;
+      const attendees = document.getElementById(`mtg-attendees`).value.trim();
+      const decisions = document.getElementById(`mtg-decisions`).value.trim();
+      appState.meetings.unshift({ id: genId(`mtg`), title, date, attendees, decisions });
+      logAudit(`توثيق محضر اجتماع`, `Saved meeting minutes`, title);
+      saveAndRender();
+    }
+
+    function handleAddGrade(e) {
+      e.preventDefault();
+      const student = document.getElementById(`grd-student`).value.trim();
+      const course = document.getElementById(`grd-course`).value.trim();
+      const mid = parseFloat(document.getElementById(`grd-mid`).value) || 0;
+      const final = parseFloat(document.getElementById(`grd-final`).value) || 0;
+      appState.grades.unshift({ id: genId(`grd`), student, course, mid, final });
+      logAudit(`تسجيل درجة طالب`, `Recorded grade`, `${student} (${course})`);
+      saveAndRender();
+    }
+
+    function handleAddAttendance(e) {
+      e.preventDefault();
+      const student = document.getElementById(`att-student`).value.trim();
+      const course = document.getElementById(`att-course`).value.trim();
+      const date = document.getElementById(`att-date`).value;
+      const status = document.getElementById(`att-status`).value;
+      appState.attendance.unshift({ id: genId(`att`), student, course, date, status });
+      logAudit(`تسجيل حضور/غياب`, `Logged attendance`, `${student} (${date})`);
+      saveAndRender();
+    }
+
+    function handleAddQuiz(e) {
+      e.preventDefault();
+      const course = document.getElementById(`qz-course`).value.trim();
+      const question = document.getElementById(`qz-q`).value.trim();
+      const optA = document.getElementById(`qz-a`).value.trim();
+      const optB = document.getElementById(`qz-b`).value.trim();
+      const optC = document.getElementById(`qz-c`).value.trim();
+      const correct = document.getElementById(`qz-ans`).value;
+      appState.quizzes.push({ id: genId(`qz`), course, question, optA, optB, optC, correct });
+      logAudit(`إضافة سؤال اختبار`, `Added quiz question`, course);
+      saveAndRender();
+    }
+
+    function handleAddNote(e) {
+      e.preventDefault();
+      const title = document.getElementById(`note-title`).value.trim();
+      const body = document.getElementById(`note-body`).value.trim();
+      appState.notes.unshift({ id: genId(`note`), title, body });
+      logAudit(`إضافة ملاحظة`, `Saved note`, title);
+      saveAndRender();
+    }
+
+    function handleAddCalEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById(`cal-title`).value.trim();
+      const date = document.getElementById(`cal-date`).value;
+      appState.calendarEvents.push({ id: genId(`cal`), title, date });
+      logAudit(`إضافة حدث تقويم`, `Added calendar event`, `${title} (${date})`);
+      saveAndRender();
+    }
+
+    function removeItem(collectionKey, id) {
+      if (!Array.isArray(appState[collectionKey])) return;
+      appState[collectionKey] = appState[collectionKey].filter(x => x.id !== id);
+      logAudit(`حذف سجل من ${collectionKey}`, `Removed item from ${collectionKey}`, id);
+      saveAndRender();
+    }
+
+    /* ================= PDF CONVERTER ================= */
+    const sessionPdfImages = {};
+    function handleAddPdfItem(e) {
+      e.preventDefault();
+      const title = document.getElementById(`pdf-title`).value.trim();
+      const text = document.getElementById(`pdf-text`).value.trim();
+      const fileEl = document.getElementById(`pdf-file`);
+      const file = fileEl && fileEl.files ? fileEl.files[0] : null;
+      const id = genId(`pdf`);
+
+      const pushItem = (hasImage, extraText) => {
+        appState.pdfItems.push({ id, title, text: extraText || text, hasImage });
+        saveAndRender();
+      };
+
+      if (file && file.type.startsWith(`image/`)) {
+        sessionPdfImages[id] = URL.createObjectURL(file);
+        pushItem(true, text);
+      } else if (file) {
+        const reader = new FileReader();
+        reader.onload = () => pushItem(false, `${text}\n${String(reader.result)}`.trim());
+        reader.readAsText(file);
+      } else {
+        pushItem(false, text);
+      }
+    }
+
+    function removePdfItem(id) {
+      appState.pdfItems = appState.pdfItems.filter(p => p.id !== id);
+      delete sessionPdfImages[id];
+      saveAndRender();
+    }
+
+    function generateRealPdfDownload() {
+      if (appState.pdfItems.length === 0) {
+        showBanner(arEn(`أضف عنصراً واحداً على الأقل قبل إنشاء المستند.`, `Add at least one item before creating the document.`), `err`);
+        return;
+      }
+      const printWindow = window.open(``, `_blank`);
+      if (!printWindow) {
+        showBanner(arEn(`اسمح بالنوافذ المنبثقة لهذا الملف ثم حاول مجدداً.`, `Allow pop-ups for this file and try again.`), `err`);
+        return;
+      }
+      const rows = appState.pdfItems.map((item, idx) => `
+        <article>
+          <h2>${escapeHtml(`${idx + 1}. ${item.title}`)}</h2>
+          ${item.text ? `<p>${escapeHtml(item.text).replace(/\n/g, `<br>`)}</p>` : ``}
+          ${item.hasImage ? `<p class="muted">[${escapeHtml(arEn(`صورة مرفقة: ${item.title}`, `Attached image: ${item.title}`))}]</p>` : ``}
+        </article>`).join(``);
+      printWindow.document.open();
+      printWindow.document.write(`<!doctype html><html lang="${appState.lang}" dir="${appState.lang === `ar` ? `rtl` : `ltr`}"><head><meta charset="utf-8"><title>UniVault Export</title><style>
+        body{font-family:Arial,"Noto Sans Arabic",sans-serif;line-height:1.8;margin:28px;color:#1c1f26}
+        h1{font-size:22px;border-bottom:2px solid #b08d57;padding-bottom:12px}
+        h2{font-size:17px;margin:18px 0 6px}article{page-break-inside:avoid;border-bottom:1px solid #ddd;padding:8px 0}
+        p{white-space:normal}.muted{color:#666;font-size:12px}
+        @media print{body{margin:18mm}}
+      </style></head><body>
+<h1>UniVault — ${escapeHtml(arEn(`تصدير المستندات`, `Document Export`))}</h1>${rows}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
+      printWindow.document.close();
+      logAudit(`تجهيز مستند للطباعة / PDF`, `Prepared printable PDF document`, `${appState.pdfItems.length} items`);
+      showBanner(arEn(`تم تجهيز المستند. اختَر «حفظ بصيغة PDF» من نافذة الطباعة.`, `Document prepared. Choose “Save as PDF” in the print dialog.`), `ok`);
+    }
+
+    /* ================= AI LOGIC ================= */
+    function updateAiSource(val) {
+      appState.aiState.sourceText = val;
+      scheduleSave();
+    }
+
+    function loadDocIntoAi(docId) {
+      const doc = appState.documents.find(d => d.id === docId);
+      if (!doc) return;
+      appState.aiState.sourceText = doc.textContent || ``;
+      saveAndRender();
+    }
+
+    function runAiSummarize() {
+      const text = (appState.aiState.sourceText || ``).trim();
+      if (!text) {
+        showBanner(arEn(`الرجاء إدخال أو لصق نص أولاً للتلخيص.`, `Please paste text first to summarize.`), `err`);
+        return;
+      }
+      const sentences = text.split(/[.!؟\n]+/).map(s => s.trim()).filter(s => s.length > 15);
+      if (sentences.length === 0) {
+        appState.aiState.lastSummary = text;
+      } else {
+        const words = text.toLowerCase().split(/\s+/);
+        const freq = {};
+        words.forEach(w => { if (w.length > 3) freq[w] = (freq[w] || 0) + 1; });
+        const scored = sentences.map((s, idx) => {
+          const sw = s.toLowerCase().split(/\s+/);
+          const score = sw.reduce((acc, w) => acc + (freq[w] || 0), 0) / Math.max(1, sw.length);
+          return { s, idx, score };
+        });
+        scored.sort((a, b) => b.score - a.score);
+        const top = scored.slice(0, Math.min(3, scored.length)).sort((a, b) => a.idx - b.idx);
+        appState.aiState.lastSummary = top.map(x => x.s).join(`. `) + `.`;
+      }
+      logAudit(`تلخيص نص بالذكاء الاصطناعي`, `AI Summarization executed`, `${text.length} chars`);
+      saveAndRender();
+    }
+
+    function runAiEntities() {
+      const text = (appState.aiState.sourceText || ``).trim();
+      if (!text) {
+        showBanner(arEn(`الرجاء إدخال نص أولاً لاستخراج الكيانات.`, `Please paste text first to extract entities.`), `err`);
+        return;
+      }
+      const dateMatches = text.match(/\b(\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/g) || [];
+      const numMatches = text.match(/\b\d{2,}\b/g) || [];
+      const nameMatches = text.match(/(?:د\.|أ\.د\.|أ\.|السيد|الدكتور|Prof\.|Dr\.|Mr\.|Ms\.)\s+[\u0600-\u06FFa-zA-Z]+(?:\s+[\u0600-\u06FFa-zA-Z]+){0,2}/g) || [];
+      appState.aiState.lastEntities = {
+        dates: [...new Set(dateMatches)],
+        numbers: [...new Set(numMatches)].slice(0, 12),
+        names: [...new Set(nameMatches)]
+      };
+      logAudit(`استخراج كيانات ذكي`, `AI Entity extraction executed`, `${dateMatches.length} dates`);
+      saveAndRender();
+    }
+
+    function runAiGenerateQuiz() {
+      const text = (appState.aiState.sourceText || ``).trim();
+      if (!text) {
+        showBanner(arEn(`الرجاء إدخال نص محاضرة أولاً لتوليد الأسئلة.`, `Please enter lecture text first to generate questions.`), `err`);
+        return;
+      }
+      const sentences = text.split(/[.!؟\n]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 5);
+      const generated = sentences.slice(0, 4).map((s, i) => {
+        const tokens = s.split(/\s+/);
+        const targetIdx = Math.floor(tokens.length / 2);
+        const answerWord = tokens[targetIdx].replace(/[،,:؛]/g, ``);
+        const blanked = tokens.map((tk, idx) => idx === targetIdx ? `_____` : tk).join(` `);
+        return {
+          id: genId(`aiq`),
+          course: arEn(`محاضرة مستخلصة`, `AI Extracted`),
+          question: `${arEn(`أكمل العبارة:`, `Complete:`)} ${blanked}`,
+          optA: answerWord,
+          optB: tokens[0] !== answerWord ? tokens[0] : arEn(`غير ذلك`, `None`),
+          optC: tokens[tokens.length - 1] !== answerWord ? tokens[tokens.length - 1] : arEn(`جميع ما سبق`, `All above`),
+          correct: `A`
+        };
+      });
+      appState.aiState.lastQuiz = generated;
+      logAudit(`توليد أسئلة من محاضرة`, `AI Quiz generated`, `${generated.length} items`);
+      saveAndRender();
+    }
+
+    function saveAiQuizToBank() {
+      const list = appState.aiState.lastQuiz || [];
+      if (list.length === 0) return;
+      appState.quizzes.push(...list);
+      showBanner(arEn(`تمت إضافة ${list.length} أسئلة إلى بنك الاختبارات في أدوات التدريسي.`, `Saved ${list.length} questions to Quiz Bank.`), `ok`);
+      saveAndRender();
+    }
+
+    function runSmartSearch(e) {
+      e.preventDefault();
+      const qEl = document.getElementById(`ai-nl-query`);
+      const query = qEl ? qEl.value.trim() : ``;
+      appState.aiState.query = query;
+      if (!query) return;
+
+      const tokens = query.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+      const results = [];
+      const scoreText = (str) => {
+        const low = (str || ``).toLowerCase();
+        return tokens.reduce((acc, tok) => acc + (low.includes(tok) ? 1 : 0), 0);
+      };
+
+      appState.documents.forEach(d => {
+        const blob = `${d.title} ${d.refNumber} ${d.category} ${d.tags} ${d.textContent}`;
+        if (scoreText(blob) > 0) results.push({ type: arEn(`وثيقة`, `Document`), title: d.title, snippet: d.textContent ? d.textContent.slice(0, 100) : d.fileName });
+      });
+      appState.correspondence.forEach(c => {
+        const blob = `${c.refNumber} ${c.party} ${c.subject} ${c.date}`;
+        if (scoreText(blob) > 0) results.push({ type: arEn(`كتاب رسمي`, `Letter`), title: `${c.refNumber} — ${c.subject}`, snippet: `${c.party} (${c.date})` });
+      });
+      appState.meetings.forEach(m => {
+        const blob = `${m.title} ${m.attendees} ${m.decisions}`;
+        if (scoreText(blob) > 0) results.push({ type: arEn(`محضر اجتماع`, `Minutes`), title: m.title, snippet: m.decisions.slice(0, 100) });
+      });
+      appState.notes.forEach(n => {
+        const blob = `${n.title} ${n.body}`;
+        if (scoreText(blob) > 0) results.push({ type: arEn(`ملاحظة`, `Note`), title: n.title, snippet: n.body.slice(0, 100) });
+      });
+
+      appState.aiState.lastSearchResults = results;
+      saveAndRender();
+    }
+
+    /* ================= RBAC, EXPORTS, BACKUP & PLANS ================= */
+    function uvRequireAdmin() {
+      if (uvCloudReady && !uvIsAdmin()) { showBanner(arEn(`هذا الإجراء لمدير النظام فقط.`, `This action is for system admins only.`), `err`); renderApp(); return false; }
+      return true;
+    }
+    function toggleRbac(role, mod, checked) {
+      if (!uvRequireAdmin()) return;
+      const set = new Set(appState.rbacMatrix[role] || []);
+      if (checked) set.add(mod);
+      else set.delete(mod);
+      appState.rbacMatrix[role] = Array.from(set);
+      logAudit(`تعديل مصفوفة الصلاحيات`, `Updated RBAC permission`, `${role}:${mod}=${checked}`);
+      saveAndRender();
+    }
+
+    function resetRbacDefaults() {
+      if (!uvRequireAdmin()) return;
+      appState.rbacMatrix = JSON.parse(JSON.stringify(DEFAULT_RBAC));
+      logAudit(`استعادة الصلاحيات الافتراضية`, `Reset RBAC matrix to defaults`, `-`);
+      saveAndRender();
+    }
+
+    function selectPlan(planId) {
+      if (!PLANS[planId]) return;
+      if (!uvRequireAdmin()) return;
+      appState.selectedPlan = planId;
+      logAudit(`تغيير خطة الاشتراك`, `Changed SaaS plan`, planId);
+      showBanner(arEn(`تم تفعيل الخطة: ${PLANS[planId].arName}`, `Plan activated: ${PLANS[planId].enName}`), `ok`);
+      saveAndRender();
+    }
+
+    function exportCsvReport(kind) {
+      let rows = [];
+      let filename = `univault_${kind}.csv`;
+      if (kind === `archive`) {
+        rows.push([`Title`, `RefNumber`, `Category`, `FileName`, `SizeBytes`, `Versions`, `CreatedAt`]);
+        appState.documents.forEach(d => rows.push([d.title, d.refNumber, d.category, d.fileName, d.sizeBytes, d.versions.length, d.createdAt]));
+      } else if (kind === `correspondence`) {
+        rows.push([`Direction`, `RefNumber`, `Date`, `Party`, `Subject`]);
+        appState.correspondence.forEach(c => rows.push([c.direction, c.refNumber, c.date, c.party, c.subject]));
+      } else if (kind === `staff`) {
+        rows.push([`Name`, `Role`, `Department`, `Email`]);
+        appState.staff.forEach(s => rows.push([s.name, s.role, s.dept, s.email]));
+      }
+      const csvCell = (v) => { let c = String(v ?? ``); if (/^[=+\-@\t\r]/.test(c)) c = `'` + c; return `"` + c.replace(/"/g, `""`) + `"`; };
+      const csv = `\uFEFF` + rows.map(r => r.map(csvCell).join(`,`)).join(`\n`);
+      downloadContent(csv, filename, `text/csv;charset=utf-8`);
+      logAudit(`تصدير تقرير CSV`, `Exported CSV report`, filename);
+    }
+
+    function exportQuizTxt() {
+      const content = appState.quizzes.map((q, i) => `${i + 1}. [${q.course}] ${q.question}\n   A) ${q.optA}\n   B) ${q.optB}\n   C) ${q.optC}\n   Answer: ${q.correct}`).join(`\n\n`);
+      downloadContent(content, `UniVault_Quiz.txt`, `text/plain;charset=utf-8`);
+    }
+
+    async function blobToBase64(blob) {
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      let binary = ``;
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    async function exportFullBackup() {
+      try {
+        showBanner(arEn(`جارٍ تجهيز النسخة الاحتياطية مع الملفات الأصلية…`, `Preparing backup including original files…`), `ok`);
+        const binaries = {};
+        const docs = [...(appState.documents || []), ...(appState.trash || [])];
+        for (const doc of docs) {
+          const versions = Array.isArray(doc.versions) && doc.versions.length
+            ? doc.versions
+            : [{ binaryKey: doc.binaryKey || doc.id, fileName: doc.fileName, sizeBytes: doc.sizeBytes }];
+          for (const version of versions) {
+            const key = version.binaryKey || doc.binaryKey || doc.id;
+            if (!key || binaries[key]) continue;
+            const blob = await getBinaryFile(key);
+            if (blob) binaries[key] = { type: blob.type || doc.mimeType || `application/octet-stream`, data: await blobToBase64(blob) };
+          }
+        }
+        const backup = { format: `UniVaultBackup`, version: 2, exportedAt: new Date().toISOString(), state: appState, binaries };
+        downloadContent(JSON.stringify(backup), `UniVault_Backup_${Date.now()}.json`, `application/json;charset=utf-8`);
+        logAudit(`تصدير نسخة احتياطية كاملة`, `Exported full backup with files`, `${docs.length} documents`);
+        saveAndRender();
+      } catch (err) {
+        console.error(`Backup export failed`, err);
+        showBanner(arEn(`تعذر إنشاء النسخة الاحتياطية. قد تكون مساحة الجهاز غير كافية.`, `Backup could not be created. Device storage or memory may be insufficient.`), `err`);
+      }
+    }
+
+    async function importFullBackup(e) {
+      const file = e.target && e.target.files ? e.target.files[0] : null;
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const restoredState = parsed && parsed.format === `UniVaultBackup` ? parsed.state : parsed;
+        if (!restoredState || typeof restoredState !== `object` || !Array.isArray(restoredState.documents)) {
+          showBanner(arEn(`ملف النسخة الاحتياطية غير صالح.`, `Invalid backup JSON file.`), `err`);
+          e.target.value = ``;
+          return;
+        }
+        const prevState = appState;
+        const newState = uvSanitizeState(restoredState);
+        if (uvCloudReady && uvProfile) {
+          // A backup file can never change who you are: role and permission matrix stay as the server says.
+          newState.activeRole = uvProfile.role;
+          if (!uvIsAdmin()) { newState.rbacMatrix = prevState.rbacMatrix; newState.selectedPlan = prevState.selectedPlan; }
+        }
+        const binaries = parsed && parsed.format === `UniVaultBackup` && parsed.binaries ? parsed.binaries : {};
+        for (const [id, item] of Object.entries(binaries)) {
+          if (!item || typeof item.data !== `string` || !UV_ID_RE.test(id)) continue;
+          const raw = atob(item.data);
+          const bytes = new Uint8Array(raw.length);
+          for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+          await saveBinaryFile(id, new Blob([bytes], { type: item.type || `application/octet-stream` }));
+        }
+        appState = newState;
+        logAudit(`استيراد نسخة احتياطية`, `Restored backup`, file.name);
+        showBanner(arEn(`تمت استعادة البيانات والملفات الموجودة في النسخة الاحتياطية.`, `Backup data and included files restored successfully.`), `ok`);
+        saveAndRender();
+      } catch (err) {
+        console.error(`Backup import failed`, err);
+        showBanner(arEn(`تعذر قراءة النسخة الاحتياطية أو استعادة أحد الملفات.`, `Could not read the backup or restore one of its files.`), `err`);
+      } finally {
+        if (e.target) e.target.value = ``;
+      }
+    }
+
+    async function resetAllData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = arEn(`اضغط مجدداً لتأكيد مسح كافة البيانات`, `Click again to confirm full reset`);
+        return;
+      }
+      const lang = appState.lang;
+      const docs=[...(appState.documents||[]),...(appState.trash||[])];
+      const keys=new Set();
+      for(const doc of docs){
+        keys.add(doc.id);
+        if(doc.binaryKey)keys.add(doc.binaryKey);
+        for(const version of (Array.isArray(doc.versions)?doc.versions:[]))if(version.binaryKey)keys.add(version.binaryKey);
+      }
+      btn.disabled=true;
+      try{
+        await Promise.all([...keys].map(key=>deleteBinaryFile(key)));
+        await clearBinaryFiles();
+        Object.values(sessionBlobs).forEach(url => { try { URL.revokeObjectURL(url); } catch (_) {} });
+        Object.keys(sessionBlobs).forEach(id => delete sessionBlobs[id]);
+        appState = uvSanitizeState({ lang });
+        if (uvProfile) appState.activeRole = uvProfile.role;
+        showBanner(arEn(`تمت إعادة النظام إلى الحالة النظيفة بنجاح (0 بيانات).`, `System reset to clean state (0 records).`), `ok`);
+        saveAndRender();
+      }catch(err){
+        showBanner("لم تتم إعادة ضبط النظام لأن حذف بعض الملفات من السحابة فشل. لم تُمسح بيانات الفهرس. "+(err.message||""),"err");
+      }finally{btn.disabled=false;}
+    }
+
+    function renderWorkspaceOnly() {
+      const ws = document.getElementById(`workspace-content`);
+      if (!ws) return;
+      if (!hasPermission(appState.activeTab)) {
+        ws.innerHTML = `<div class="empty-state"><h3>${escapeHtml(t(`deniedTitle`))}</h3><p>${escapeHtml(t(`deniedBody`))}</p></div>`;
+        return;
+      }
+      const map = {
+        dashboard: renderDashboard,
+        archive: renderArchive,
+        admin: renderUniversityAdmin,
+        toolkit: renderToolkit,
+        ai: renderAI,
+        rbac: renderRBAC,
+        security: renderSecurity,
+        subscriptions: renderSubscriptions
+      };
+      const fn = map[appState.activeTab] || renderDashboard;
+      ws.innerHTML = fn();
+      if (appState.activeTab === `archive` && appState.previewDocId) hydrateDocumentPreview();
+      if (window.lucide && window.lucide.createIcons) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderApp() {
+      document.documentElement.lang = appState.lang;
+      document.documentElement.dir = appState.lang === `ar` ? `rtl` : `ltr`;
+      updateHeaderTexts();
+      renderNav();
+      renderWorkspaceOnly();
+    }
+
+    async function initApp() {
+      try {
+        // Restore explicitly chosen local demo workspace.
+        if (localStorage.getItem(`univault_demo_active`) === `1`) { uvStartDemo(); return; }
+        // Do not load the legacy device-wide cache before a user is authenticated.
+        appState=createEmptyState();
+        const cloudOk=await uvBoot();
+        if(!cloudOk && !uvCloudReady){ renderApp(); }
+      } catch (e) { console.error(e); uvShowAuth("تعذر بدء النظام: "+e.message); }
+      if (window.notebookAppApi && window.notebookAppApi.notifyAppReady) window.notebookAppApi.notifyAppReady();
+    }
+
+    document.addEventListener(`visibilitychange`, () => { if (document.visibilityState === `hidden`) uvFlushNow(); else uvRefreshFromCloud(); });
+    window.addEventListener(`pagehide`, uvFlushNow);
+    window.addEventListener(`online`, () => { if (uvCloudReady) { if (uvDirty) persistState(); else uvRefreshFromCloud(); } });
+    window.addEventListener(`offline`, () => { if (uvCloudReady) uvSetCloudStatus(`بدون إنترنت — التغييرات ستُرفع عند عودة الاتصال`, false); });
+    initApp();
+  </script>
+</body>
+</html>
